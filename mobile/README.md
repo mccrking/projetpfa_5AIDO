@@ -1,6 +1,3 @@
-# Ressenti — client Flutter
-
-Première tranche préparée avec assistance IA sur le PC partagé. Ismail Haddaoui est responsable de sa revue, de son appropriation et de son intégration. Les commits conservent leur auteur réel ; le compte qui pousse une branche est vérifié séparément.
 
 ## Fonctions disponibles
 
