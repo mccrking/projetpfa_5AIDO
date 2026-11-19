@@ -25,7 +25,7 @@ Le module Python contient les classifieurs scikit-learn et transformers, les év
 - [Contrat Python pour l'intégration backend](ai/CONTRAT_INTEGRATION.md)
 - [Provenance et préparation du corpus v2](data/release/v2/LISEZ_MOI.md)
 
-Une première tranche du serveur est disponible dans [backend/README.md](backend/README.md) : comptes, journal chiffré, consentements, synchronisation et intégration IA. Les 12 tests API passent sur SQLite et PostgreSQL Docker ; le client mobile est développé sur sa branche dédiée. Cela ne constitue pas encore une application validée sur le terrain.
+Une première tranche du serveur est disponible dans [backend/README.md](backend/README.md) : comptes, journal chiffré, consentements, synchronisation et intégration IA. Les 12 tests API passent sur SQLite et PostgreSQL Docker. Le [client Flutter](mobile/README.md) couvre maintenant le journal hors connexion chiffré, les trois langues, les consentements et les appels au backend ; six tests locaux et un test de synchronisation contre Docker passent. Cela ne constitue pas encore une application validée sur le terrain.
 
 ## Installer et vérifier le code
 
