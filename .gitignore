@@ -1,4 +1,6 @@
 .venv-ai/
+.venv/
+.venv-*/
 __pycache__/
 .pytest_cache/
 models/**/*.joblib
@@ -33,7 +35,6 @@ data/research/**
 !data/research/finalisation/goemotions_mapping_source.json
 !data/research/french_v2/
 !data/research/french_v2/emotexttokids_download.json
-!data/research/french_v2/decisions.json
 data/release/**
 !data/release/v1/
 !data/release/v2/
@@ -41,22 +42,11 @@ data/release/**
 !data/release/*/label_mapping.json
 !data/release/*/SOURCES.json
 !data/release/*/SOURCES_NEW.json
-!data/release/*/validation_report.json
-!data/release/*/LISEZ_MOI.txt
-!data/release/*/LISEZ_MOI.md
 models/**
 !models/*/
-!models/*.md
-!models/status.json
-!models/comparison.json
-!models/assistant_evaluation.json
-!models/assistant_quality_v2.json
-!models/assistant_quality_v3.json
 !models/runtime_selection.json
-!models/v2_protocol.json
 !models/v2_selection.json
 !models/v2_evaluation_complete.json
-!models/verification.json
 !models/*/config.json
 !models/*/test_metrics.json
 !models/*/validation_metrics.json
@@ -68,6 +58,23 @@ models/**
 !models/french_v2_evaluation/*/
 !models/french_v2_evaluation/*/*metrics.json
 !models/french_v2_evaluation/artifact_verification.json
-# Original supervisor documents remain local; the repository documents the project.
+# Local reference files.
 /*.xlsx
 /Fiche de cadrage*.md
+
+# Local documentation and generated reports.
+**/*.md
+!/README.md
+/data/Catalogue_datasets_reels.txt
+/data/catalogue_datasets_reels.json
+/data/release/v1/validation_report.json
+/data/release/v2/validation_report.json
+/data/research/french_v2/decisions.json
+/models/assistant_evaluation.json
+/models/assistant_quality_v2.json
+/models/assistant_quality_v3.json
+/models/comparison.json
+/models/french_v2_evaluation/artifact_verification.json
+/models/status.json
+/models/v2_protocol.json
+/models/verification.json
