@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-19",
+  "status": "AI_V2_TRAINED_NEW_NATIVE_FRENCH_HUMAN_TEST_EVALUATED",
+  "application_started": false,
+  "training_rows": 93903,
+  "validation_rows": 12057,
+  "fresh_french_test_rows": 5504,
+  "legacy_regression_rows": 18811,
+  "selected_by_validation": {
+    "fr": "transformer_v2",
+    "en": "transformer",
+    "ar": "transformer_v2",
+    "ary": "baseline_v2"
+  },
+  "artifact_checks": {
+    "baseline_v2": {
+      "validation_reload_rows": 32,
+      "max_abs_error": 2.864244397215998e-08,
+      "rare_french_disgust_hidden": true,
+      "french_surprise_local_validation_available": true
+    },
+    "transformer_v2": {
+      "validation_reload_rows": 32,
+      "max_abs_error": 0.0,
+      "rare_french_disgust_hidden": true,
+      "french_surprise_local_validation_available": true
+    }
+  },
+  "remaining_limits": [
+    "Rare French disgust remains provisional.",
+    "Children-oriented written texts differ from personal diaries.",
+    "Legacy test is regression, not newly blind.",
+    "No clinical or field-effectiveness guarantee."
+  ],
+  "runtime_selected_by_language": {
+    "fr": "transformer_v2",
+    "en": "transformer",
+    "ar": "transformer",
+    "ary": "transformer"
+  },
+  "known_regression_fallbacks": {
+    "ar": {
+      "validation_choice": "transformer_v2",
+      "runtime_choice": "transformer",
+      "incumbent_legacy_macro_f1": 0.5920479781419394,
+      "candidate_legacy_macro_f1": 0.550145685078662
+    },
+    "ary": {
+      "validation_choice": "baseline_v2",
+      "runtime_choice": "transformer",
+      "incumbent_legacy_macro_f1": 0.3843380422471417,
+      "candidate_legacy_macro_f1": 0.3591078720419881
+    }
+  },
+  "unit_tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "40",
+    "time": "43.221",
+    "timestamp": "2026-11-19T03:33:00.182352+00:00",
+    "hostname": "mccrking"
+  },
+  "end_to_end_technical_fixture": {
+    "status": "passed",
+    "models": {
+      "fr": "transformer_v2",
+      "en": "transformer",
+      "ar": "transformer"
+    },
+    "plot": "output/ai-demo/trends-v2.png",
+    "fixture_is_fictional_and_excluded_from_training": true
+  },
+  "fresh_french_macro_f1": {
+    "baseline": 0.06474756606114959,
+    "transformer": 0.057690821083219594,
+    "baseline_v2": 0.3143810751930658,
+    "transformer_v2": 0.3676629301816376
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "labels": [
+    "joy",
+    "sadness",
+    "anger",
+    "fear",
+    "surprise",
+    "disgust"
+  ],
+  "french_exact_mapping": {
+    "joie": "joy",
+    "tristesse": "sadness",
+    "colère": "anger",
+    "peur": "fear",
+    "surprise": "surprise",
+    "dégoût": "disgust"
+  },
+  "rules": [
+    "Use the published author Ekman mapping for GoEmotions and exact compatible target names for other schemas; preserve original annotations.",
+    "Do not map Anxious to fear, Annoyed to anger, Optimistic to joy, or Degout/lassitude to disgust.",
+    "A missing label is -1, never 0.",
+    "Dominant labels annotate a positive; other emotions remain unknown.",
+    "Only explicit non-emotional/neutral rows can supply all-target negatives in relevant source schemas.",
+    "Review neutral/secondary combinations under the same conservative unknown-label rule."
+  ],
+  "goemotions_published_ekman_mapping": {
+    "anger": [
+      "anger",
+      "annoyance",
+      "disapproval"
+    ],
+    "disgust": [
+      "disgust"
+    ],
+    "fear": [
+      "fear",
+      "nervousness"
+    ],
+    "joy": [
+      "joy",
+      "amusement",
+      "approval",
+      "excitement",
+      "gratitude",
+      "love",
+      "optimism",
+      "relief",
+      "pride",
+      "admiration",
+      "desire",
+      "caring"
+    ],
+    "sadness": [
+      "sadness",
+      "disappointment",
+      "embarrassment",
+      "grief",
+      "remorse"
+    ],
+    "surprise": [
+      "surprise",
+      "realization",
+      "confusion",
+      "curiosity"
+    ]
+  },
+  "goemotions_mapping_provenance": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/master/goemotions/data/ekman_mapping.json",
+    "raw_sha256": "d6b1fea382917c1685c42e1324a0344106be9390f52a3850ce032656d103a328",
+    "date": "2026-11-17"
+  }
+}

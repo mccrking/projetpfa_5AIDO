@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-19",
+  "sources_reviewed_in_search": 18,
+  "search_angles": [
+    "Native French human multilabel corpora",
+    "SemEval language coverage",
+    "French emotionality and native emotion annotations"
+  ],
+  "accepted": {
+    "source": "TextToKids/EmoTextToKids-sentences",
+    "url": "https://huggingface.co/datasets/TextToKids/EmoTextToKids-sentences",
+    "revision": "bd2e2b57cb6a6cf4ae85a274582c9f6c59c2db1c",
+    "reason": "Author-hosted native French corpus; six human experts; explicit binary multilabel categories; author-card CC-BY-SA-4.0 metadata; original document-wise splits described in primary paper."
+  },
+  "not_added": [
+    {
+      "source": "JusteLeo/French-emotion",
+      "reason": "Author card says all 14000 texts generated with Gemini 2.5 Pro; incompatible with real-text requirement."
+    },
+    {
+      "source": "EmoDIFT",
+      "reason": "Native human multilabel data, but no explicit license resolved in author repository; remains excluded under previous protocol."
+    },
+    {
+      "source": "BRIGHTER/SemEval2025",
+      "reason": "French not in the published language coverage; no new native FR source here."
+    }
+  ],
+  "primary_sources": [
+    "https://huggingface.co/datasets/TextToKids/EmoTextToKids-sentences",
+    "https://aclanthology.org/2024.wassa-1.14/",
+    "https://huggingface.co/datasets/JusteLeo/French-emotion",
+    "https://github.com/smnbrnrd/EmoDIFT"
+  ]
+}

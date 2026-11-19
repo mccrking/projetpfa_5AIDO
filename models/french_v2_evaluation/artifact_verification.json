@@ -1,0 +1,14 @@
+{
+  "baseline_v2": {
+    "validation_reload_rows": 32,
+    "max_abs_error": 2.864244397215998e-08,
+    "rare_french_disgust_hidden": true,
+    "french_surprise_local_validation_available": true
+  },
+  "transformer_v2": {
+    "validation_reload_rows": 32,
+    "max_abs_error": 0.0,
+    "rare_french_disgust_hidden": true,
+    "french_surprise_local_validation_available": true
+  }
+}

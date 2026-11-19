@@ -1,0 +1,14 @@
+{
+  "baseline": {
+    "reload_rows": 32,
+    "max_abs_probability_error": 2.9191849826304406e-08,
+    "french_unsupported_labels_hidden": true,
+    "status": "passed"
+  },
+  "transformer": {
+    "reload_rows": 32,
+    "max_abs_probability_error": 0.0,
+    "french_unsupported_labels_hidden": true,
+    "status": "passed"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "basis": "validation only; same EN/AR/ary validation records across generations, FR v2 adds native human multilabel records; FR v1 binary metric unavailable and excluded",
+  "frozen_before_fresh_test_evaluation": true,
+  "available_validation_macro_f1": {
+    "fr": {
+      "baseline_v2": 0.32786821048684045,
+      "transformer_v2": 0.3932792001636551
+    },
+    "en": {
+      "baseline": 0.544386057523424,
+      "transformer": 0.5817059341301332,
+      "baseline_v2": 0.544121600058651,
+      "transformer_v2": 0.567856689535937
+    },
+    "ar": {
+      "baseline": 0.5154380449175741,
+      "transformer": 0.5578726490420959,
+      "baseline_v2": 0.5362468164357276,
+      "transformer_v2": 0.5923482240225069
+    },
+    "ary": {
+      "baseline": 0.3669277876614922,
+      "transformer": 0.38710772658141085,
+      "baseline_v2": 0.43916741357542816,
+      "transformer_v2": 0.41019552695609035
+    }
+  },
+  "selected_by_language": {
+    "fr": "transformer_v2",
+    "en": "transformer",
+    "ar": "transformer_v2",
+    "ary": "baseline_v2"
+  },
+  "transformer_v2_preregistered_gate_passed": true,
+  "transformer_v2_french_gain_over_baseline_v2": 0.06541098967681463,
+  "transformer_v2_en_ar_deltas_vs_v1": {
+    "en": -0.01384924459419612,
+    "ar": 0.03447557498041098
+  },
+  "artifact_sha256": {
+    "baseline": {
+      "config.json": "81eb5529f6c47ff35dc574412c3ec86d9671d0b86232f4928cb9533a4000cb28",
+      "validation_metrics.json": "c9f07c75405e136a14981cc3967abdda5b6e64009000edf4185f32057b9c8459",
+      "thresholds.json": "6195f41c6fcf0801761af64dd9d24ecf8c57c5bee43e5eff122cfecc7961de11",
+      "model.joblib": "8bc73bbbb3069fc3600e182a6e1b5ebe1d28ba6574f5dcfee7b5483bd3a9bc55"
+    },
+    "transformer": {
+      "config.json": "004550f4b49cc69757d85fc884a34e1153ceea7981dae6289ba808e83070beb8",
+      "validation_metrics.json": "f3f664e485f75d3ca5d04897e9e5667e14e9247f4a95e0a91426e2309e22100b",
+      "thresholds.json": "89627609068d98d2770976cea65a19d2777151f0531ba12dcbba0d4e1fb8a01d",
+      "best/encoder/model.safetensors": "82f936a3f1078a7005005538b037870ea4acdc37d1f7bab5b03f07ce81014a5f",
+      "best/head.safetensors": "6f21438d5767fa30e5987a00787b724ea3ef99fea0afac76f6dc46423fc6acf9"
+    },
+    "baseline_v2": {
+      "config.json": "d0981ff6a15ddf01eea5edf1012a0e12439cdf519f9bd38bd7129220c0a988b5",
+      "validation_metrics.json": "8b704ac8932b13d19c674153b637aeb6f9a6e806af8ed8b797153f202db40cfe",
+      "threshold_policy.json": "2fad9f7362be8b95cbe36fe4e7e24efd0b61d00e1e01619537507dcb5f17e9d1",
+      "model.joblib": "c9056ca49fb4adbe816120d7cb368ea8bfd16194c5ec10ec0726243957a4cf66"
+    },
+    "transformer_v2": {
+      "config.json": "1a7ced913338fbb7f5cb5f7ea181b75dff93e8c073609d45baaa9e03843b90b4",
+      "validation_metrics.json": "21ba79251b8d42b51512dcc8a5f130c457a4b30bccb3ed71f008cab6ce0d2448",
+      "threshold_policy.json": "373b1256e76b12dc41493b8e54bbfd617d7575b699c746ed7c3beee4411fa921",
+      "best/encoder/model.safetensors": "87bb1d66b62b1e3108fb21f0d7d2d62893d4ef5f9e8ccd18112cc6ab946b3fd0",
+      "best/head.safetensors": "2908b94b2bfba6114d3ea0178b4ae3e14116dfe17c71275c96dd7b9c8ef57445"
+    }
+  },
+  "limitations": [
+    "Thresholds and model choices share validation data; fresh test is needed for an independent estimate.",
+    "Rare classes remain provisional even if a scalar macro-F1 is available.",
+    "Darija is experimental.",
+    "No prospective personal-diary or clinical validation."
+  ]
+}

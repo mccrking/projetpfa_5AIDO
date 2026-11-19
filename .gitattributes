@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Experiment manifests fingerprint raw JSON bytes: preserve their original endings.
+*.json -text

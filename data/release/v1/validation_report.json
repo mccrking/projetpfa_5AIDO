@@ -1,0 +1,49 @@
+{
+  "status": "PASS_TECHNICAL_CHECKS_WITH_DOCUMENTED_COVERAGE_GAPS",
+  "splits": {
+    "train": {
+      "rows": 64846,
+      "languages": {
+        "en": 52362,
+        "ar": 8024,
+        "fr": 2853,
+        "ary": 1607
+      },
+      "no_empty_texts": true,
+      "unique_texts_and_near_groups": true,
+      "missing_label_mask_verified": true
+    },
+    "validation": {
+      "rows": 9306,
+      "languages": {
+        "en": 6859,
+        "ar": 1537,
+        "fr": 643,
+        "ary": 267
+      },
+      "no_empty_texts": true,
+      "unique_texts_and_near_groups": true,
+      "missing_label_mask_verified": true
+    },
+    "test": {
+      "rows": 18811,
+      "languages": {
+        "en": 9015,
+        "fr": 7082,
+        "ar": 1902,
+        "ary": 812
+      },
+      "no_empty_texts": true,
+      "unique_texts_and_near_groups": true,
+      "missing_label_mask_verified": true
+    }
+  },
+  "augmentation_rows": 357028,
+  "cross_split_exact_and_detected_near_group_intersections": 0,
+  "file_hashes_verified": true,
+  "weak_labels_excluded_from_human_evaluation": true,
+  "clinical_source_held_out_as_whole": true,
+  "french_surprise_disgust_human_test_missing": true,
+  "field_effectiveness_measured": false,
+  "model_trained": false
+}

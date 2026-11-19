@@ -1,0 +1,541 @@
+{
+  "version": "v1",
+  "date": "2026-11-17",
+  "status": "TRAINING_FORMAT_READY_WITH_DECLARED_EVALUATION_GAPS",
+  "full_trilingual_six_emotion_validation": false,
+  "target_labels": [
+    "joy",
+    "sadness",
+    "anger",
+    "fear",
+    "surprise",
+    "disgust"
+  ],
+  "encoding": {
+    "1": "annotated positive",
+    "0": "annotated negative",
+    "-1": "not annotated / incompatible category; mask out of loss and metrics"
+  },
+  "input_rows": 482747,
+  "core_rows": 92963,
+  "core_by_split": {
+    "train": 64846,
+    "test": 18811,
+    "validation": 9306
+  },
+  "augmentation_rows": 357028,
+  "augmentation_default_enabled": false,
+  "exclusions": 32756,
+  "exclusion_reasons": {
+    "no_compatible_target_annotation": 27121,
+    "mixed_literary_source_outside_personal_journal_scope": 1902,
+    "optional_annotation_reservation_not_required_for_release": 1794,
+    "duplicate_augmentation_text": 992,
+    "duplicate_or_near_duplicate_representative_removed": 736,
+    "near_group_owned_by_higher_priority_holdout": 211
+  },
+  "core_counts": [
+    {
+      "language": "ar",
+      "split": "test",
+      "rows": 1902,
+      "positives": {
+        "joy": 179,
+        "sadness": 374,
+        "anger": 215,
+        "fear": 94,
+        "surprise": 13,
+        "disgust": 106
+      },
+      "known_negatives": {
+        "joy": 406,
+        "sadness": 1528,
+        "anger": 370,
+        "fear": 491,
+        "surprise": 572,
+        "disgust": 479
+      },
+      "unannotated": {
+        "joy": 1317,
+        "sadness": 0,
+        "anger": 1317,
+        "fear": 1317,
+        "surprise": 1317,
+        "disgust": 1317
+      }
+    },
+    {
+      "language": "ar",
+      "split": "train",
+      "rows": 8024,
+      "positives": {
+        "joy": 534,
+        "sadness": 1457,
+        "anger": 801,
+        "fear": 348,
+        "surprise": 45,
+        "disgust": 386
+      },
+      "known_negatives": {
+        "joy": 1507,
+        "sadness": 6567,
+        "anger": 1240,
+        "fear": 1693,
+        "surprise": 1996,
+        "disgust": 1655
+      },
+      "unannotated": {
+        "joy": 5983,
+        "sadness": 0,
+        "anger": 5983,
+        "fear": 5983,
+        "surprise": 5983,
+        "disgust": 5983
+      }
+    },
+    {
+      "language": "ar",
+      "split": "validation",
+      "rows": 1537,
+      "positives": {
+        "joy": 69,
+        "sadness": 220,
+        "anger": 98,
+        "fear": 43,
+        "surprise": 2,
+        "disgust": 47
+      },
+      "known_negatives": {
+        "joy": 165,
+        "sadness": 1317,
+        "anger": 136,
+        "fear": 191,
+        "surprise": 232,
+        "disgust": 187
+      },
+      "unannotated": {
+        "joy": 1303,
+        "sadness": 0,
+        "anger": 1303,
+        "fear": 1303,
+        "surprise": 1303,
+        "disgust": 1303
+      }
+    },
+    {
+      "language": "ary",
+      "split": "test",
+      "rows": 812,
+      "positives": {
+        "joy": 152,
+        "sadness": 128,
+        "anger": 193,
+        "fear": 63,
+        "surprise": 129,
+        "disgust": 39
+      },
+      "known_negatives": {
+        "joy": 660,
+        "sadness": 684,
+        "anger": 619,
+        "fear": 749,
+        "surprise": 683,
+        "disgust": 773
+      },
+      "unannotated": {
+        "joy": 0,
+        "sadness": 0,
+        "anger": 0,
+        "fear": 0,
+        "surprise": 0,
+        "disgust": 0
+      }
+    },
+    {
+      "language": "ary",
+      "split": "train",
+      "rows": 1607,
+      "positives": {
+        "joy": 302,
+        "sadness": 245,
+        "anger": 380,
+        "fear": 119,
+        "surprise": 246,
+        "disgust": 66
+      },
+      "known_negatives": {
+        "joy": 1305,
+        "sadness": 1362,
+        "anger": 1227,
+        "fear": 1488,
+        "surprise": 1361,
+        "disgust": 1541
+      },
+      "unannotated": {
+        "joy": 0,
+        "sadness": 0,
+        "anger": 0,
+        "fear": 0,
+        "surprise": 0,
+        "disgust": 0
+      }
+    },
+    {
+      "language": "ary",
+      "split": "validation",
+      "rows": 267,
+      "positives": {
+        "joy": 50,
+        "sadness": 41,
+        "anger": 63,
+        "fear": 20,
+        "surprise": 39,
+        "disgust": 11
+      },
+      "known_negatives": {
+        "joy": 217,
+        "sadness": 226,
+        "anger": 204,
+        "fear": 247,
+        "surprise": 228,
+        "disgust": 256
+      },
+      "unannotated": {
+        "joy": 0,
+        "sadness": 0,
+        "anger": 0,
+        "fear": 0,
+        "surprise": 0,
+        "disgust": 0
+      }
+    },
+    {
+      "language": "en",
+      "split": "test",
+      "rows": 9015,
+      "positives": {
+        "joy": 2516,
+        "sadness": 1531,
+        "anger": 960,
+        "fear": 1628,
+        "surprise": 1397,
+        "disgust": 104
+      },
+      "known_negatives": {
+        "joy": 5034,
+        "sadness": 7484,
+        "anger": 6590,
+        "fear": 5922,
+        "surprise": 6153,
+        "disgust": 4688
+      },
+      "unannotated": {
+        "joy": 1465,
+        "sadness": 0,
+        "anger": 1465,
+        "fear": 1465,
+        "surprise": 1465,
+        "disgust": 4223
+      }
+    },
+    {
+      "language": "en",
+      "split": "train",
+      "rows": 52362,
+      "positives": {
+        "joy": 17646,
+        "sadness": 5585,
+        "anger": 5850,
+        "fear": 2323,
+        "surprise": 6152,
+        "disgust": 787
+      },
+      "known_negatives": {
+        "joy": 27777,
+        "sadness": 46777,
+        "anger": 39573,
+        "fear": 43100,
+        "surprise": 39271,
+        "disgust": 41887
+      },
+      "unannotated": {
+        "joy": 6939,
+        "sadness": 0,
+        "anger": 6939,
+        "fear": 6939,
+        "surprise": 6939,
+        "disgust": 9688
+      }
+    },
+    {
+      "language": "en",
+      "split": "validation",
+      "rows": 6859,
+      "positives": {
+        "joy": 2216,
+        "sadness": 712,
+        "anger": 728,
+        "fear": 167,
+        "surprise": 651,
+        "disgust": 97
+      },
+      "known_negatives": {
+        "joy": 3270,
+        "sadness": 6147,
+        "anger": 4758,
+        "fear": 5319,
+        "surprise": 4835,
+        "disgust": 5274
+      },
+      "unannotated": {
+        "joy": 1373,
+        "sadness": 0,
+        "anger": 1373,
+        "fear": 1373,
+        "surprise": 1373,
+        "disgust": 1488
+      }
+    },
+    {
+      "language": "fr",
+      "split": "test",
+      "rows": 7082,
+      "positives": {
+        "joy": 1653,
+        "sadness": 1035,
+        "anger": 778,
+        "fear": 639,
+        "surprise": 0,
+        "disgust": 0
+      },
+      "known_negatives": {
+        "joy": 3391,
+        "sadness": 3391,
+        "anger": 3391,
+        "fear": 3391,
+        "surprise": 3391,
+        "disgust": 3391
+      },
+      "unannotated": {
+        "joy": 2038,
+        "sadness": 2656,
+        "anger": 2913,
+        "fear": 3052,
+        "surprise": 3691,
+        "disgust": 3691
+      }
+    },
+    {
+      "language": "fr",
+      "split": "train",
+      "rows": 2853,
+      "positives": {
+        "joy": 1961,
+        "sadness": 657,
+        "anger": 221,
+        "fear": 14,
+        "surprise": 0,
+        "disgust": 0
+      },
+      "known_negatives": {
+        "joy": 0,
+        "sadness": 0,
+        "anger": 0,
+        "fear": 0,
+        "surprise": 0,
+        "disgust": 0
+      },
+      "unannotated": {
+        "joy": 892,
+        "sadness": 2196,
+        "anger": 2632,
+        "fear": 2839,
+        "surprise": 2853,
+        "disgust": 2853
+      }
+    },
+    {
+      "language": "fr",
+      "split": "validation",
+      "rows": 643,
+      "positives": {
+        "joy": 443,
+        "sadness": 145,
+        "anger": 52,
+        "fear": 3,
+        "surprise": 0,
+        "disgust": 0
+      },
+      "known_negatives": {
+        "joy": 0,
+        "sadness": 0,
+        "anger": 0,
+        "fear": 0,
+        "surprise": 0,
+        "disgust": 0
+      },
+      "unannotated": {
+        "joy": 200,
+        "sadness": 498,
+        "anger": 591,
+        "fear": 640,
+        "surprise": 643,
+        "disgust": 643
+      }
+    }
+  ],
+  "augmentation_counts": [
+    {
+      "language": "en",
+      "split": "train",
+      "rows": 347147,
+      "positives": {
+        "joy": 129362,
+        "sadness": 116044,
+        "anger": 52327,
+        "fear": 39584,
+        "surprise": 9830,
+        "disgust": 0
+      },
+      "known_negatives": {
+        "joy": 0,
+        "sadness": 0,
+        "anger": 0,
+        "fear": 0,
+        "surprise": 0,
+        "disgust": 0
+      },
+      "unannotated": {
+        "joy": 217785,
+        "sadness": 231103,
+        "anger": 294820,
+        "fear": 307563,
+        "surprise": 337317,
+        "disgust": 347147
+      }
+    },
+    {
+      "language": "fr",
+      "split": "train",
+      "rows": 9881,
+      "positives": {
+        "joy": 4627,
+        "sadness": 2028,
+        "anger": 3750,
+        "fear": 142,
+        "surprise": 4198,
+        "disgust": 4256
+      },
+      "known_negatives": {
+        "joy": 69,
+        "sadness": 69,
+        "anger": 69,
+        "fear": 69,
+        "surprise": 69,
+        "disgust": 69
+      },
+      "unannotated": {
+        "joy": 5185,
+        "sadness": 7784,
+        "anger": 6062,
+        "fear": 9670,
+        "surprise": 5614,
+        "disgust": 5556
+      }
+    }
+  ],
+  "near_duplicate_control": {
+    "input_checksum": "7836ca0ca678920454be41ef3099571fb1b913e55cefb9bd13a43ab55a7ae79a",
+    "rows": 93910,
+    "groups": 92963,
+    "exact_jaccard_threshold": 0.9,
+    "lsh_retrieval_threshold": 0.75,
+    "num_perm": 64,
+    "confirmed_fuzzy_edges": 408,
+    "candidate_pairs_checked": 1211,
+    "indexed_texts": 75684,
+    "method": "NFKC/case/whitespace exact; same word sequence; 3-word shingles MinHash LSH candidates confirmed with exact Jaccard. At least 8 words for LSH.",
+    "limitations": "Probabilistic candidate retrieval can miss near-duplicates. No semantic paraphrase guarantee."
+  },
+  "augmentation_holdout_control": {
+    "holdout_rows": 28117,
+    "candidate_pairs_checked": 1,
+    "removed": 0,
+    "scope": "Exact/token hashes and approximate MinHash candidates confirmed with Jaccard >=0.90 against validation/test. No author or semantic-paraphrase guarantee."
+  },
+  "evaluation_gaps": [
+    {
+      "language": "fr",
+      "emotion": "surprise",
+      "positive_test": 0,
+      "negative_test": 3391,
+      "issue": "A complete binary test for this emotion is unavailable; do not claim it validated."
+    },
+    {
+      "language": "fr",
+      "emotion": "disgust",
+      "positive_test": 0,
+      "negative_test": 3391,
+      "issue": "A complete binary test for this emotion is unavailable; do not claim it validated."
+    },
+    {
+      "language": "ar",
+      "emotion": "surprise",
+      "positive_test": 13,
+      "negative_test": 572,
+      "issue": "Small positive support; report uncertainty. 30 is a reporting flag, not proof of statistical sufficiency."
+    }
+  ],
+  "split_policies": {
+    "GoEmotions": "Official splits retained where safe; conflicting near-group training examples removed. Published author Ekman mapping groups 27 labels into six emotions; original labels preserved.",
+    "BRIGHTER": "Official splits retained; English disgust remains unknown. Darija ary reported separately from ar.",
+    "SemEval2018 Arabic": "Official train: ~90% project train, ~10% validation by deterministic hash. Official dev: project test. This is NOT original challenge test.",
+    "French Emotional Narratives": "Whole distinct source reserved as test of four dominant emotions; no claim of full six-label annotations.",
+    "GREMO-LING": "Entire source held out for test because patient IDs are not released. No GREMO-LING text in training/validation. Disgust/lassitude remains unmapped. Clinical-source results reported separately.",
+    "Universal Joy / SenWave": "Unsplit source rows assigned deterministically by grouped-text hash, 70/15/15. Labels keep their original scope.",
+    "weak_sources": "All original weak splits merged into optional TRAIN ONLY augmentation, never human validation/test."
+  },
+  "limitations": [
+    "French surprise and strict disgust still lack an independent human-annotated six-emotion test in the selected licensed sources.",
+    "Single/dominant annotations provide positive supervision, not fabricated negatives for other emotions.",
+    "Patient, author and original-document independence cannot be certified when IDs are not released.",
+    "LSH retrieval is approximate and can miss near-duplicates; no semantic-paraphrase guarantee.",
+    "No dataset quantity guarantees field effectiveness. No model training or field evaluation performed.",
+    "The 1800 manual annotation tasks are optional and no longer a prerequisite for this research release.",
+    "NRC SemEval text is research-only and must not be redistributed; this output is a local working copy, not a public dataset publication."
+  ],
+  "dependencies": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "pyarrow": "26.0.1",
+    "datasketch": "2.0.0",
+    "scipy": "1.18.1"
+  },
+  "elapsed_seconds": 91.63,
+  "files": {
+    "augmentation_train_only.parquet": {
+      "bytes": 97365299,
+      "sha256": "0329cd9b0a334fbb70c5b7991454c853d04e85c1f6a1907864fc428b7b67d66e"
+    },
+    "exclusions.parquet": {
+      "bytes": 4475356,
+      "sha256": "8b4ac2693c2ab9bc01f7bf91f7219ae8d299b752cde196e8b3567d482c2b196c"
+    },
+    "near_groups.parquet": {
+      "bytes": 18188769,
+      "sha256": "3882d730a0a0b7d3084d16673a2028cf96c080b051b5d890bdb8cc0f42892942"
+    },
+    "test.parquet": {
+      "bytes": 5472663,
+      "sha256": "65db624881ebcdb8d0be318a4f3bb01d9d0189923c4f15f6b2987a18b49c378a"
+    },
+    "train.parquet": {
+      "bytes": 17693093,
+      "sha256": "4f4846a5abd6b1febdde2e00d686935f71ade5856b919fc7978a50c2fa5cd264"
+    },
+    "validation.parquet": {
+      "bytes": 2653055,
+      "sha256": "384efb0ca149168eb1f73c2d10aff858cacdeea4e106e0180fa01759f4420953"
+    }
+  }
+}

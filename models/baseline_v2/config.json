@@ -1,0 +1,21 @@
+{
+  "algorithm": "word/character TF-IDF + six masked logistic classifiers",
+  "train_rows": 93903,
+  "french_weak_weight": 0.25,
+  "dataset_identity": {
+    "train": "ba073077be8dacaf01168cea4ab0bd3288118da509a35cc9e3553dd41f9e3ace",
+    "validation": "b166b16461e904d21b8fed9fb82f2f8eae8af649e8a42ccb0c825da2d7fe1fa6",
+    "test": "36e70f204edddab83ef3b6b588faddfe3c784c155701f7a2b15eb00873e2ef5a",
+    "french_augmentation": "525665e0b4318db771b9fb7ec9b5d0501c626233365ff7bbe697c567f90972d9"
+  },
+  "feature_dimensions": 140000,
+  "training_validation_seconds": 207.87518009999985,
+  "seed": 20261119,
+  "test_read_during_training": false,
+  "dependencies": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  }
+}

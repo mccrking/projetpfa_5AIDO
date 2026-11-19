@@ -1,0 +1,24 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.49130234205511675,
+    "validation_mean_language_task_loss": 0.43553148706754047,
+    "validation_loss_by_language": {
+      "fr": 0.34701716899871826,
+      "en": 0.44399288296699524,
+      "ar": 0.515584409236908
+    },
+    "seconds": 556.1342530000002
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.3817290527700403,
+    "validation_mean_language_task_loss": 0.4400167564551036,
+    "validation_loss_by_language": {
+      "fr": 0.33685263991355896,
+      "en": 0.4301539659500122,
+      "ar": 0.5530436635017395
+    },
+    "seconds": 515.6416250000002
+  }
+]

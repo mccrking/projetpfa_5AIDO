@@ -1,0 +1,15 @@
+{
+  "status": "PASSED",
+  "parent_v1_unchanged": true,
+  "serialized_labels_match_raw_native_annotations": true,
+  "exact_and_token_equivalent_cross_split_intersections": 0,
+  "weak_train_vs_heldout_intersections": 0,
+  "official_native_splits_retained": true,
+  "fresh_test_rows": 5504,
+  "core_rows": {
+    "train": 84022,
+    "validation": 12057,
+    "test": 24315
+  },
+  "limits": "Near-duplicate retrieval in the builder is approximate. Author document IDs are not independently available."
+}

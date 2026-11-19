@@ -1,0 +1,669 @@
+CATALOGUE DE DONNÉES POUR LE PFA - 5IADO G3
+Recherche du 17 novembre 2026
+
+PÉRIMÈTRE ET RÉSULTAT
+{
+  "date": "2026-11-17",
+  "ressources_repertoriees": 58,
+  "corpus_ou_familles_telecharges": 11,
+  "fichiers_controles_lot_initial": 18,
+  "lignes_brutes_lot_initial": 609314,
+  "lignes_fr_complementaires": 14028,
+  "lignes_ar_semeval_complementaires": 2863,
+  "lignes_fr_avec_labels_automatiques_complementaires": 10971,
+  "lignes_brutes_ciblees_total": 637176,
+  "octets_lot_initial": 57597483,
+  "archives_complementaires": "Universal Joy et GREMO-LING : research/completion/additional_downloads.json ; SemEval AR et critiques françaises à labels automatiques : research/finalisation/download_manifest.json.",
+  "categories": {
+    "Émotions": 12,
+    "Émotions multilingues": 3,
+    "Émotions FR": 6,
+    "Émotions AR": 6,
+    "Stress et santé mentale": 15,
+    "Journaux et suivis": 4,
+    "Sentiment complémentaire": 12
+  },
+  "note": "Inventaire de 58 ressources, avec accès et restrictions distincts. La version de recherche pour entraînement se trouve dans data/release/v1/. Le test humain français reste incomplet pour surprise et dégoût strict ; aucune efficacité terrain n’est déclarée."
+}
+
+Les fichiers bruts sont dans data/raw/. Ils sont conservés sans fusion ni correction.
+Les contrôles du lot initial sont dans data/research/audit_fichiers_publics.json.
+Les compléments sont dans data/research/completion/ ; la préparation globale dans data/processed/preparation_report.json.
+Une ligne du catalogue ne garantit ni l’accès, ni une licence suffisante, ni une annotation humaine.
+Les données peuvent être humaines avec des labels automatiques : elles sont signalées comme telles.
+Les textes de journaux réels ne constituent pas des diagnostics cliniques.
+
+PRIORITÉS POUR LE PROJET
+1. Français : French Emotional Narratives, Universal Joy FR, GREMO-LING ; EmoDIFT sous réserve de licence.
+2. Anglais : GoEmotions ; récits enISEAR / crowd-enVENT ; CARER uniquement comme augmentation faible.
+3. Arabe : fichiers annotés train/dev SemEval AR récupérés ; SenWave AR conserve ses catégories d’origine ; BRIGHTER ARY est évalué séparément pour la darija.
+4. Thèmes/stress : SAD, Dreaddit, MultiWD et CAMS après contrôle des licences.
+5. Longitudinal : journaux consentis du projet ; examiner Digital diaries et les possibilités d’accès à Vent/PJP.
+
+CONSTATS SUR LE LOT EFFECTIVEMENT RÉCUPÉRÉ
+- French Emotional Narratives : 300 récits disponibles, pas 812 ; les champs composantes ne sont pas des récits indépendants.
+- BRIGHTER ARY : 3766 lignes, 2687 textes distincts après strip ; les pistes A/C répètent des textes.
+- BRIGHTER EN : la colonne disgust est vide ; ne pas remplacer les labels absents par zéro.
+- GoEmotions : 32 textes exactement identiques entre train et test ; 41 entre train et validation.
+- CARER : 416809 lignes, 393822 textes distincts après strip ; labels obtenus par supervision distante.
+- HappyDB : 100535 lignes ; predicted_category est automatique et ground_truth_category partiellement manquant.
+- EmoDIFT : 2215 lignes manuellement annotées ; pas de joie ; licence explicite non repérée.
+- SenWave : 9999 AR et 10000 EN ; le fichier FR est traduit et non téléchargé.
+- Universal Joy FR : 6557 posts ; étiquettes auteur, peur rare (22).
+- GREMO-LING : 7471 phrases ; données CC-BY-NC-4.0 ; huit patients, identifiants non publiés.
+
+VÉRIFICATIONS ENCORE NÉCESSAIRES
+Voir data/readiness/Etat_preparation_dataset.txt pour les blocages encore ouverts. Les lots d’annotation humaine sont des candidats sans labels complétés.
+
+INVENTAIRE DÉTAILLÉ (58 RESSOURCES)
+
+ÉMOTIONS
+=================================================================
+
+D01 - GoEmotions (EN)
+Volume : 54 263 lignes dans la version simplified récupérée ; environ 58k commentaires dans la publication
+Origine : Commentaires Reddit
+Annotation : Annotations humaines, 27 émotions et neutre
+Accès : Téléchargé et inspecté
+Licence / conditions : Apache-2.0 annoncée sur la fiche ; conditions des sources à conserver
+Source : https://huggingface.co/datasets/google-research-datasets/go_emotions
+Limites : Versions raw et simplified recouvrantes ; raw contient plusieurs annotations par commentaire. Textes identiques entre certains splits.
+Priorité : prioritaire
+
+D02 - Emotion / CARER (EN)
+Volume : 416 809 lignes unsplit récupérées ; version split de 20 000 à ne pas additionner
+Origine : Messages Twitter collectés par API
+Annotation : Supervision distante par hashtags ; labels bruités
+Accès : Téléchargé et inspecté
+Licence / conditions : Usage éducatif et recherche indiqué par les auteurs
+Source : https://github.com/dair-ai/emotion_dataset
+Limites : 393 822 textes distincts après simple strip dans le fichier récupéré. Métadonnée HF language_creators machine-generated en conflit avec la provenance Twitter décrite dans le papier ; ne pas confondre labels automatiques et texte LLM.
+Priorité : augmentation avec labels faibles
+
+D03 - HappyDB (EN)
+Volume : 100 535 lignes dans cleaned_hm.csv récupéré
+Origine : Souvenirs heureux écrits par des participants MTurk
+Annotation : Moments heureux autodéclarés ; catégories humaines partielles et catégories prédites séparées
+Accès : Téléchargé et inspecté
+Licence / conditions : Licence du corpus à clarifier avant réutilisation ; ne pas déduire celle des textes depuis un code
+Source : https://github.com/megagonlabs/HappyDB
+Limites : Ne couvre que des moments heureux. predicted_category est automatique ; ground_truth_category est partiellement manquante. Respecter les groupes wid.
+Priorité : prioritaire pour thèmes positifs
+
+D04 - EmpatheticDialogues (EN)
+Volume : Environ 25 000 conversations
+Origine : Dialogues humains sollicités autour d’expériences personnelles
+Annotation : 32 contextes émotionnels au niveau du scénario
+Accès : Lien de téléchargement fourni par les auteurs ; non récupéré dans ce lot
+Licence / conditions : CC-BY-NC-4.0 indiquée dans le dépôt ; périmètre des fichiers à conserver
+Source : https://github.com/facebookresearch/EmpatheticDialogues
+Limites : Une étiquette de contexte ne constitue pas une annotation de chaque réplique. Conversations sollicitées, non journaux spontanés.
+Priorité : prioritaire après vérification
+
+D05 - enISEAR (EN)
+Volume : 1 001 descriptions
+Origine : Événements personnels racontés par participants
+Annotation : Émotion fournie et auto-description ; annotations de lecteurs selon version
+Accès : Accès via la page des auteurs ; fichiers non contrôlés
+Licence / conditions : Conditions à lire dans la distribution
+Source : https://www.romanklinger.de/data-sets/
+Limites : Ne pas additionner Appraisal-enISEAR : réannotation des mêmes textes.
+Priorité : prioritaire pour récits
+
+D06 - crowd-enVENT (EN)
+Volume : Volume des fichiers à relever ; publication associée décrivant 6 600 récits
+Origine : Descriptions d’événements rédigées par participants Prolific
+Annotation : Émotions et évaluations cognitives de l’auteur ; sous-ensemble annoté par lecteurs
+Accès : Données et code référencés par les auteurs ; non téléchargés
+Licence / conditions : Licence des données à vérifier séparément du code
+Source : https://www.romanklinger.de/data-sets/
+Limites : x-enVENT et Less is More réannotent des textes de cette famille ; ne pas les compter comme nouvelles expériences.
+Priorité : prioritaire pour récits
+
+D07 - EmoBank (EN)
+Volume : Environ 10 000 phrases
+Origine : Textes humains de plusieurs genres
+Annotation : Valence, activation, dominance ; perspectives lecteur/auteur
+Accès : Dépôt public ; non téléchargé
+Licence / conditions : Consulter les conditions et celles des corpus sources
+Source : https://github.com/JULIELab/EmoBank
+Limites : Dimensions affectives continues, pas les six classes émotionnelles ; genres mêlés, dont littérature.
+Priorité : complément
+
+D08 - GoodNewsEveryone (EN)
+Volume : 5 000 titres
+Origine : Titres de presse
+Annotation : Émotions, causes, cibles, expérienceur et perception lecteur
+Accès : Liens de données sur la page de l’auteur ; non téléchargé
+Licence / conditions : Conditions de distribution à confirmer
+Source : https://www.romanklinger.de/data-sets/
+Limites : Pertinent pour les causes ; éloigné du journal personnel.
+Priorité : complément
+
+D09 - Twitter Emotion Corpus (TEC) (EN)
+Volume : Taille de la distribution courante à vérifier
+Origine : Tweets humains
+Annotation : Émotions autodéclarées par hashtags / supervision distante
+Accès : Page officielle NRC ; accès à vérifier
+Licence / conditions : Recherche, citation et non-redistribution selon conditions NRC
+Source : https://saifmohammad.com/WebPages/SentimentEmotionLabeledData.html
+Limites : Labels faibles ; disponibilité effective des textes à vérifier, sans supposer que des IDs suffisent.
+Priorité : complément
+
+D10 - EmoInt / WASSA 2017 (EN)
+Volume : Plusieurs milliers de tweets ; volume exact à relever par fichier
+Origine : Tweets humains
+Annotation : Intensité humaine de colère, peur, joie et tristesse
+Accès : Page de l’auteur et du défi ; non téléchargé
+Licence / conditions : Conditions NRC et README du corpus
+Source : https://saifmohammad.com/WebPages/SentimentEmotionLabeledData.html
+Limites : Recouvrement possible avec les ressources SemEval ultérieures ; audit inter-corpus nécessaire.
+Priorité : complément
+
+D11 - IEST / WASSA 2018 (EN)
+Volume : Environ 188k exemples annoncés dans la famille ; fichiers à compter
+Origine : Tweets humains dont le mot déclencheur est masqué
+Annotation : Supervision distante à partir du mot émotionnel supprimé
+Accès : Test et IDs accessibles ; entraînement texte signalé avec mot de passe
+Licence / conditions : Conditions du défi, accès restreint à certaines distributions
+Source : https://implicitemotions.wassa2018.com/data/
+Limites : Texte transformé avec TARGETWORD ; ne pas traiter cette entrée comme un journal natif intact.
+Priorité : complément
+
+D12 - Vent (Majoritairement EN)
+Volume : Plus de 33 millions de posts annoncés
+Origine : Réseau social consacré à l’expression des émotions
+Annotation : Émotion choisie par l’auteur du post
+Accès : Métadonnées publiques ; TEXTE à demander aux auteurs
+Licence / conditions : Métadonnées Zenodo CC-BY-4.0 ; texte sous conditions de recherche non commerciale
+Source : https://zenodo.org/records/2537838
+Limites : Le téléchargement public de métadonnées ne donne pas 33 millions de textes disponibles. Très intéressant pour les séries temporelles, accès non acquis.
+Priorité : demande d’accès utile
+
+ÉMOTIONS MULTILINGUES
+=================================================================
+
+D13 - SemEval-2018 Task 1 / Affect in Tweets (AR, EN ; ES hors cible)
+Volume : Sous-tâche E-c : 4 381 AR et 10 983 EN dans les métadonnées HF
+Origine : Tweets humains
+Annotation : Multi-étiquette et intensités humaines selon sous-tâche
+Accès : AR train/dev récupérés : 2 278 + 585 textes annotés depuis un miroir de recherche à révision figée ; archive officielle en erreur 406. EN non récupéré dans ce complément.
+Licence / conditions : Recherche, citation et NON-REDISTRIBUTION selon la page de l’auteur NRC ; ne pas remplacer par une licence du miroir.
+Source : https://saifmohammad.com/WebPages/SentimentEmotionLabeledData.html
+Limites : Le dev officiel AR sert de test du projet ; aucun test original du défi n’est revendiqué. Identité binaire avec l’archive officielle inaccessible non certifiée. Voir release/v1/SOURCES.json.
+Priorité : prioritaire pour AR/EN
+
+D14 - BRIGHTER / SemEval-2025 Task 11 (EN, darija ARY, algérien ARQ ; autres langues hors cible)
+Volume : Lot récupéré : 8 522 EN, 3 766 ARY, 2 905 ARQ lignes, avec répétitions entre pistes
+Origine : Textes humains de sources variables selon langue
+Annotation : Annotations de locuteurs ; cinq à six émotions selon langue
+Accès : Sous-ensembles EN/ARY/ARQ téléchargés et inspectés
+Licence / conditions : CC-BY-4.0 sur la fiche HF
+Source : https://huggingface.co/datasets/brighter-dataset/BRIGHTER-emotion-categories
+Limites : ARY : 2 687 textes distincts après strip. ARQ inclut littérature. EN : dégoût non annoté dans le lot (colonne vide). Versions article/HF et pistes A/C à distinguer.
+Priorité : prioritaire, sélection et nettoyage requis
+
+D15 - SenWave (AR et EN natifs ; FR traduit EXCLU)
+Volume : 9 999 lignes AR et 10 000 EN récupérées
+Origine : Tweets humains sur la pandémie
+Annotation : Annotations humaines multi-étiquettes ; dix catégories
+Accès : AR et EN téléchargés et inspectés
+Licence / conditions : Apache-2.0 affichée, mais README limite aussi à la recherche non commerciale : restriction à conserver
+Source : https://github.com/gitdevqiang/SenWave
+Limites : translatedFr.csv provient de traduction automatique et est exclu du corpus français natif. Mélange émotions, attitudes, humour et information officielle.
+Priorité : prioritaire pour AR/EN
+
+ÉMOTIONS FR
+=================================================================
+
+D16 - French Emotional Narratives (FR)
+Volume : 300 récits publiés dans le fichier récupéré ; 812 dans la publication
+Origine : Récits personnels écrits pendant des formations de régulation émotionnelle
+Annotation : Émotion auto-attribuée et quatre composantes du récit
+Accès : Téléchargé et inspecté
+Licence / conditions : CC-BY-NC-4.0 ; consentement de diffusion scientifique décrit
+Source : https://huggingface.co/datasets/gustavecortal/FrenchEmotionalNarratives
+Limites : Quatre émotions : colère, peur, tristesse, joie. 3 082 réponses de composantes de l’article ne sont pas 3 082 récits indépendants. Behavior compte 295 valeurs distinctes, sans conclure que les récits complets sont identiques.
+Priorité : prioritaire
+
+D17 - EmoDIFT (FR)
+Volume : 2 215 tweets annotés récupérés ; 12 508 tweets filtrés annoncés
+Origine : Tweets relatifs à l’incendie Lubrizol
+Annotation : Annotations humaines par trois annotateurs ; intensités agrégées
+Accès : Fichier manuel téléchargé et inspecté
+Licence / conditions : Aucune licence explicite repérée dans le dépôt : clarifier l’autorisation avant entraînement/redistribution
+Source : https://github.com/smnbrnrd/EmoDIFT
+Limites : Le papier traite aussi de pseudo-étiquetage : utiliser ici le fichier manuel. Pas de classe joie ; présence de méfiance et d’ironie.
+Priorité : prioritaire sous réserve de licence
+
+D18 - DEFT 2015 (FR)
+Volume : Volume exact et fichiers actuellement diffusés à vérifier
+Origine : Tweets sur les énergies renouvelables
+Annotation : Polarité et catégories fines d’opinion/sentiment/émotion
+Accès : Publication primaire trouvée ; portail organisateur indisponible lors de la vérification
+Licence / conditions : Conditions d’accès et d’utilisation à obtenir
+Source : https://www.lirmm.fr/~poncelet/publications/papers/DEFT2015.pdf
+Limites : Piste documentaire, pas un corpus déjà récupéré. Domaine spécialisé.
+Priorité : complément
+
+ÉMOTIONS AR
+=================================================================
+
+D19 - LAMA / DINA / LAMA-DIST (AR standard et dialectes)
+Volume : LAMA-DINA ~9 064 ; LAMA-DIST ~182k dans les publications
+Origine : Tweets humains
+Annotation : Partie humaine et partie à supervision distante
+Accès : Dépôt public donnant des identifiants de tweets et labels
+Licence / conditions : Recherche uniquement, autre usage avec accord des auteurs
+Source : https://github.com/UBC-NLP/ara_emotion_naacl2018
+Limites : Les CSV décrits ne contiennent pas les textes. LAMA-DINA combine des données DINA et LAMA : famille comptée une fois. Réhydratation non garantie.
+Priorité : complément
+
+D20 - AraEmoCorpus (AR)
+Volume : Plus de 5,5 millions de tweets annoncés
+Origine : Tweets liés au COVID-19
+Annotation : Étiquettes automatiques/faibles : méthode à vérifier dans le papier
+Accès : Dépôt auteur repéré ; contenu complet non récupéré
+Licence / conditions : README : recherche uniquement ; MIT du dépôt ne suffit pas pour les textes
+Source : https://github.com/yemen2016/COVID-19-Arabic-Emotion-Dataset
+Limites : Ne pas annoncer 5,5 millions d’annotations humaines ni de textes disponibles avant inspection.
+Priorité : complément
+
+D21 - ExaAEC (AR)
+Volume : Environ 20 000 tweets annoncés
+Origine : Tweets humains
+Annotation : Une ou deux émotions par texte ; protocole détaillé à vérifier
+Accès : 100 exemples publics ; corpus complet par demande
+Licence / conditions : Apache-2.0 affichée sur le dépôt ; conditions du corpus complet à demander
+Source : https://github.com/exaco/exaaec
+Limites : Ne pas compter le corpus complet comme obtenu ; ne pas envoyer de demande sans instruction utilisateur.
+Priorité : complément
+
+D22 - AETD / Emotional Tone (AR égyptien)
+Volume : Environ 10 065 tweets dans la publication associée
+Origine : Tweets humains
+Annotation : Huit catégories dont absence d’émotion
+Accès : Dépôt auteur public ; fichiers non inspectés
+Licence / conditions : Licence non déterminée
+Source : https://github.com/amrmalkhatib/Emotional-Tone
+Limites : Vérifier que la distribution contient les textes et le périmètre autorisé.
+Priorité : complément
+
+D23 - ArPanEmo (AR saoudien)
+Volume : 11 128 posts dans la publication ; miroir HF examiné : 510 lignes
+Origine : Twitter, commentaires YouTube et presse
+Annotation : Dix émotions et neutre, annotations humaines
+Accès : Dépôt Mendeley ; partie Twitter distribuée par IDs ; miroir HF partiel
+Licence / conditions : Conditions de la version Mendeley à conserver ; miroir annonce CC-BY-4.0
+Source : https://doi.org/10.17632/d9yy8w52ns.1
+Limites : Les textes Twitter sont remplacés par des points ; les 11 128 lignes ne sont pas 11 128 textes directement utilisables.
+Priorité : complément AR après contrôle
+
+D24 - TWIFIL / corpus algérien (AR algérien)
+Volume : Environ 5 000 tweets émotion ; 9 000 sentiment
+Origine : Tweets humains
+Annotation : Annotations collaboratives émotion, sentiment et profil
+Accès : Publication primaire identifiée ; accès effectif non vérifié
+Licence / conditions : Conditions à obtenir auprès du projet
+Source : https://aclanthology.org/2020.lrec-1.151/
+Limites : Émotion/sentiment peuvent annoter les mêmes textes ; pas d’addition simple des sous-ensembles.
+Priorité : complément
+
+STRESS ET SANTÉ MENTALE
+=================================================================
+
+D25 - Dreaddit (EN)
+Volume : 3 553 segments annotés ; environ 190k posts source
+Origine : Reddit
+Annotation : Stress / absence de stress par annotateurs humains
+Accès : Archive auteur identifiée ; non téléchargée
+Licence / conditions : Licence de l’archive à vérifier ; ne pas reprendre celle d’un miroir
+Source : https://aclanthology.org/D19-6213/
+Limites : 3553 labels, pas 190k labels. Segmenter le split par post/auteur si identifiants disponibles.
+Priorité : prioritaire pour stress
+
+D26 - SAD / Stress Annotated Dataset (EN)
+Volume : 6 850 phrases dans la publication
+Origine : Conversations humaines, crowdsourcing et exemples web
+Annotation : Neuf catégories de facteurs de stress
+Accès : Dépôt auteur avec ZIP/XLSX ; non téléchargé
+Licence / conditions : MIT affichée ; conserver les indications des sources dans le schéma
+Source : https://github.com/PervasiveWellbeingTech/Stress-Annotated-Dataset-SAD
+Limites : Sources hétérogènes ; identifier les sous-sources avant de parler de journaux réels.
+Priorité : prioritaire pour thèmes/stress
+
+D27 - CAMS (EN)
+Volume : 5 051 exemples décrits : 3 155 collectés + 1 896 SDCNL réannotés
+Origine : Reddit
+Annotation : Interprétation et catégories causales humaines
+Accès : Données liées dans le dépôt auteur ; non téléchargées
+Licence / conditions : Recherche autorisée et citation demandée
+Source : https://github.com/drmuskangarg/CAMS
+Limites : Inclut SDCNL : ne pas recompter SDCNL comme textes supplémentaires. Causes annotées perçues, pas causalité clinique démontrée.
+Priorité : prioritaire pour thèmes
+
+D28 - MultiWD (EN)
+Volume : 3 281 instances
+Origine : Récits Reddit
+Annotation : Six dimensions du bien-être, multi-étiquettes
+Accès : Dépôt auteur ; fichiers non inspectés
+Licence / conditions : Licence de données non déterminée
+Source : https://github.com/drmuskangarg/MultiWD
+Limites : Peut aider sur les thèmes du bien-être ; pas un historique d’humeur.
+Priorité : prioritaire sous réserve de licence
+
+D29 - RSDD (EN)
+Volume : Environ 9 000 utilisateurs se déclarant diagnostiqués et 107 000 contrôles
+Origine : Historiques Reddit
+Annotation : Diagnostic autodéclaré au niveau utilisateur
+Accès : Accès encadré via les auteurs
+Licence / conditions : Accord d’utilisation à consulter
+Source : https://ir.cs.georgetown.edu/resources/rsdd
+Limites : Label utilisateur, pas label de chaque post ; diagnostic non vérifié par examen clinique du corpus.
+Priorité : complément
+
+D30 - SMHD (EN)
+Volume : 20 406 utilisateurs du lot principal avec diagnostics autodéclarés et 335 952 contrôles selon article
+Origine : Historiques Reddit
+Annotation : Neuf conditions autodéclarées ; contrôles appariés
+Accès : Accès encadré via les auteurs
+Licence / conditions : Accord d’utilisation à consulter
+Source : https://ir.cs.georgetown.edu/resources/smhd
+Limites : Millions de posts, mais labels utilisateurs ; chevauchements multi-diagnostics et lien avec RSDD à contrôler.
+Priorité : complément
+
+D31 - eRisk, collections annuelles (Principalement EN)
+Volume : Volume dépend de l’année et de la tâche
+Origine : Historiques datés Reddit
+Annotation : Étiquettes utilisateurs, symptômes ou questionnaires selon tâche
+Accès : Recherche sous accord ; accès non demandé
+Licence / conditions : Accords par collection
+Source : https://erisk.irlab.org/eRisk2026.html
+Limites : Une famille de collections ; réutilisation et recouvrement possibles entre années.
+Priorité : utile pour longitudinal sous accord
+
+D32 - DAIC-WOZ / Extended DAIC (EN)
+Volume : DAIC-WOZ : 189 sessions ; extension distincte à vérifier
+Origine : Entretiens avec participants humains
+Annotation : Questionnaires et transcriptions ; PHQ selon distribution
+Accès : Formulaire signé et demande d’accès
+Licence / conditions : Accord de recherche USC
+Source : https://dcapswoz.ict.usc.edu/
+Limites : Entretiens ponctuels, pas des journaux quotidiens. Extension non additionnée sans vérifier les participants.
+Priorité : utile si accès obtenu
+
+D33 - DepreSym (EN)
+Volume : 3 807 115 phrases de 3 107 utilisateurs dans la collection source
+Origine : Phrases Reddit dérivées d’eRisk 2023
+Annotation : Jugements humains experts et jugements LLM séparés
+Accès : Textes sous accord ; qrels disponibles selon distribution
+Licence / conditions : Recherche sous accord
+Source : https://erisk.irlab.org/depresym_dataset.html
+Limites : Le total source n’est pas le nombre de phrases annotées humainement. Éviter les jugements LLM comme vérité humaine et contrôler le recouvrement eRisk.
+Priorité : complément
+
+D34 - AraDepSu (AR, notamment égyptien)
+Volume : 20 213 textes annoncés ; fichiers à inspecter
+Origine : Tweets collectés et exemples de corpus antérieurs
+Annotation : Trois classes annotées : dépression, suicidalité, non-dépression
+Accès : Publication primaire ; accès aux fichiers à confirmer
+Licence / conditions : Licence non déterminée
+Source : https://aclanthology.org/2022.wanlp-1.28/
+Limites : Recouvre notamment des corpus arabes antérieurs. Étiquettes de textes, pas diagnostic confirmé.
+Priorité : complément
+
+D35 - AraStress (AR)
+Volume : 175 862 posts annoncés
+Origine : Posts publics de réseaux sociaux, 2020-2024
+Annotation : Collecte thématique et analyse lexicale ; pas de gold stress/non-stress établi ici
+Accès : Publication 2026 identifiée ; téléchargement complet non confirmé
+Licence / conditions : Conditions de données à vérifier
+Source : https://aclanthology.org/2026.abjadnlp-1.50/
+Limites : Ne pas confondre posts sélectionnés sur le stress et corpus annoté par experts.
+Priorité : complément
+
+D36 - Modern Standard Arabic mood changing and depression (AR standard)
+Volume : 1 229 enregistrements annoncés dans l’article
+Origine : Tweets humains recueillis en 2020
+Annotation : Sélection/étiquetage automatiques, méthode à contrôler
+Accès : Référence de dépôt dans la publication ; non téléchargée
+Licence / conditions : Licence du dépôt à vérifier ; CC-BY de l’article ne suffit pas
+Source : https://pmc.ncbi.nlm.nih.gov/articles/PMC8902608/
+Limites : Les chiffres utilisateur/tweet varient selon sources secondaires ; ici unité enregistrement de la publication conservée.
+Priorité : complément
+
+D37 - CARMA (AR)
+Volume : ~340k posts annoncés dans le papier ; dépôt HF repéré ne publie que 100 exemples
+Origine : Reddit arabophone
+Annotation : Annotation automatique ; validation humaine limitée selon version
+Accès : Échantillon public, accès intégral non établi
+Licence / conditions : Conditions de données à vérifier
+Source : https://arxiv.org/html/2511.03102
+Limites : Dépôt en révision ; ne pas compter 340k textes accessibles ni diagnostics humains.
+Priorité : piste à suivre
+
+D38 - MentalQA (AR)
+Volume : 500 paires QA annotées publiées ; collecte initiale plus vaste
+Origine : Questions patients et réponses médicales Altibbi
+Annotation : Types de questions et stratégies de réponse
+Accès : Dépôt auteur ; publication train/dev/test de 300/50/150
+Licence / conditions : Licence et conditions Altibbi à vérifier
+Source : https://github.com/hasanhuz/MentalQA
+Limites : Ce n’est ni un corpus d’émotions ni 157k exemples annotés publiés. Usage éventuel d’évaluation, pas génération de prescriptions.
+Priorité : complément
+
+D39 - ReachOut / CLPsych 2016 triage (EN)
+Volume : 65 024 posts source ; 1 227 annotés dans la publication
+Origine : Forum de soutien humain ReachOut
+Annotation : Quatre degrés de priorité de modération
+Accès : Demande d’accès indiquée dans la publication ; disponibilité actuelle à confirmer
+Licence / conditions : Accès contrôlé et conditions spécifiques
+Source : https://aclanthology.org/W16-0312/
+Limites : Triage de modération et contenus sensibles ; pas émotions ordinaires.
+Priorité : complément
+
+JOURNAUX ET SUIVIS
+=================================================================
+
+D40 - Digital diaries / Positive Adaptation to Compound Risk (Langues des fichiers à vérifier ; projet sud-africain)
+Volume : Étude globale : 57 jeunes, dix semaines ; ce dépôt est un SOUS-GROUPE
+Origine : Journaux numériques de participants 18-26 ans
+Annotation : Groupes de risque/dépression au niveau étude ; pas émotions par phrase
+Accès : Dépôt universitaire Figshare avec fichiers publics
+Licence / conditions : CC-BY-4.0 affichée sur la ressource
+Source : https://figshare.le.ac.uk/articles/dataset/Digital_diary_entries_Lower_Risk_Minimal-Mild_Depression_group/25872424
+Limites : Dépôt particulier ne contient pas nécessairement les 57 participants. Vérifier format texte/audio, langues et pseudonymisation avant intégration.
+Priorité : prioritaire à examiner pour longitudinal
+
+D41 - Pandemic Journaling Project (PJP-1) (EN / ES)
+Volume : Journaux hebdomadaires sur deux ans ; taille exacte du corpus accessible à relever
+Origine : Récits volontaires humains, questionnaires, images et audio
+Annotation : Pas de labels émotionnels systématiques
+Accès : Accès QDR soumis à approbations institutionnelles ; sélection publique consultable
+Licence / conditions : Accord QDR et approbations demandées
+Source : https://pandemic-journaling-project.chip.uconn.edu/media-2-4/
+Limites : Corpus principal non librement téléchargeable ; l’existence de récits publics ne vaut pas licence de collecte massive.
+Priorité : utile sous accord
+
+D42 - StudentLife (EN pour questionnaires ; pas corpus textuel de journal établi)
+Volume : 48 étudiants, dix semaines
+Origine : Capteurs et auto-évaluations réelles
+Annotation : EMA, stress, humeur et questionnaires
+Accès : Site universitaire ; accès et conditions à contrôler
+Licence / conditions : Conditions du projet
+Source : https://studentlife.cs.dartmouth.edu/
+Limites : Utile aux séries de mesures ; ne pas le présenter comme du texte de journal annoté. Capteurs hors périmètre produit.
+Priorité : complément
+
+D43 - GLOBEM (EN pour questionnaires ; pas corpus textuel de journal établi)
+Volume : 497 participants uniques, 705 personnes-années, 10 semaines/an de 2018 à 2021
+Origine : Capteurs et questionnaires réels
+Annotation : EMA, questionnaires et indicateurs de santé
+Accès : PhysioNet ; accès selon conditions de la version
+Licence / conditions : Licence/accord PhysioNet à consulter
+Source : https://physionet.org/content/globem/1.0/
+Limites : Utile à une étude temporelle séparée ; n’entraîne pas le classifieur de texte du journal.
+Priorité : complément
+
+SENTIMENT COMPLÉMENTAIRE
+=================================================================
+
+D44 - Allociné (FR)
+Volume : 200 000 critiques, dont 160k entraînement, 20k validation, 20k test
+Origine : Avis humains de films
+Annotation : Polarité dérivée de notes
+Accès : Dépôt auteur et HF ; métadonnées et fichiers vérifiés, non téléchargés
+Licence / conditions : MIT annoncée ; conserver provenance et conditions des avis
+Source : https://github.com/TheophileBlard/french-sentiment-analysis-with-bert
+Limites : Sentiment de film, pas humeur du rédacteur ni catégories d’émotions.
+Priorité : complément FR de volume
+
+D45 - Canéphore (FR)
+Volume : 10 000 tweets
+Origine : Tweets humains
+Annotation : Cibles, aspects et sentiment annotés manuellement
+Accès : Dépôt auteur public ; non téléchargé
+Licence / conditions : Conditions du dépôt à vérifier
+Source : https://github.com/ressources-tal/canephore
+Limites : Extraction de thèmes/opinions, pas labels d’humeur ; distribution des textes à confirmer.
+Priorité : complément
+
+D46 - DEFT 2018 transports (FR)
+Volume : 76 732 tweets retenus sur ~80k annotés, selon publication
+Origine : Tweets humains sur les transports
+Annotation : Pertinence, polarité et annotations fines selon tâche
+Accès : Publication trouvée ; accès de la campagne non obtenu
+Licence / conditions : Conditions de la campagne à obtenir
+Source : https://hal.science/hal-01839407
+Limites : Le volume total n’a pas nécessairement toutes les annotations fines d’émotion.
+Priorité : complément
+
+D47 - COVID19-LockdownFr (FR)
+Volume : 2 598 250 identifiants annoncés pour version 55 jours
+Origine : Tweets humains de confinement
+Annotation : Mesures automatiques de lexiques et emojis
+Accès : Identifiants et annotations publiques ; texte non inclus
+Licence / conditions : Recherche non commerciale et conditions Twitter
+Source : https://github.com/calciu/COVID19-LockdownFr
+Limites : Ni 2,6M textes directement disponibles, ni 2,6M annotations humaines d’émotion.
+Priorité : complément
+
+D48 - BRAD (AR)
+Volume : 510 598 avis annoncés
+Origine : Avis Goodreads
+Annotation : Notes d’utilisateurs
+Accès : Archives du dépôt auteur ; non téléchargées
+Licence / conditions : Conditions des données non déterminées
+Source : https://github.com/elnagara/BRAD-Arabic-Dataset
+Limites : Extension de LABR ; recouvrement à mesurer. Avis de livres, pas diagnostics.
+Priorité : complément
+
+D49 - LABR (AR)
+Volume : 63 257 avis annoncés
+Origine : Avis Goodreads
+Annotation : Notes de 1 à 5
+Accès : Dépôt auteur ; non téléchargé
+Licence / conditions : GPL du dépôt à distinguer des conditions des avis
+Source : https://github.com/mahmoudnabil/labr
+Limites : Recouvrement possible avec BRAD ; sentiment orienté livre.
+Priorité : complément
+
+D50 - HARD (AR)
+Volume : Versions contradictoires : 93 700, 373 750 et miroir 105 698 ; compte réel à établir
+Origine : Avis Booking.com
+Annotation : Notes d’utilisateurs
+Accès : Dépôt auteur et miroir HF disponibles ; non téléchargés
+Licence / conditions : Conditions du corpus à vérifier
+Source : https://github.com/elnagara/HARD-Arabic-Dataset
+Limites : Ne pas annoncer un volume unique ni additionner versions équilibrée/non équilibrée.
+Priorité : complément
+
+D51 - AfriSenti (Darija ARY, algérien ARQ ; autres langues hors cible)
+Volume : Fiche : 9 762 ARY et 3 062 ARQ ; fichiers à compter
+Origine : Tweets humains
+Annotation : Sentiment annoté par locuteurs
+Accès : Dépôt HF et scripts ; métadonnées vérifiées, non téléchargés
+Licence / conditions : Licence non renseignée dans métadonnées inspectées ; vérifier distribution officielle
+Source : https://huggingface.co/datasets/shmuhammad/AfriSenti-twitter-sentiment
+Limites : Une partie BRIGHTER réannote AfriSenti ; vérifier recouvrement avant mélange.
+Priorité : complément dialectal
+
+D52 - ASTD (AR)
+Volume : ~10 000 tweets dans publication ; miroir à compter
+Origine : Tweets humains
+Annotation : Subjectivité et sentiment
+Accès : Miroir HF repéré ; provenance primaire à suivre avant utilisation
+Licence / conditions : Conditions originales à vérifier
+Source : https://huggingface.co/datasets/arbml/ASTD
+Limites : Miroir = accès possible, pas nouvelle collecte. Une partie a pu être réutilisée dans AraDepSu.
+Priorité : complément
+
+D53 - ArSAS (AR)
+Volume : ~21k dans publication ; miroir trouvé : 18 678 lignes
+Origine : Tweets humains
+Annotation : Actes de parole et sentiment
+Accès : Publication primaire et miroir HF identifiés
+Licence / conditions : Licence de l’article distincte de celle des tweets ; conditions à vérifier
+Source : http://archive.lrec-conf.org/workshops/lrec2018/W30/pdf/22_W30.pdf
+Limites : Volume différent selon distribution ; pas de classes émotionnelles fines.
+Priorité : complément
+
+D54 - FLUE / CLS français (FR)
+Volume : Trois domaines ; ~2k train et ~2k test par domaine selon documentation
+Origine : Avis Amazon humains
+Annotation : Notes converties en sentiment
+Accès : Scripts GETALP et HF disponibles ; non téléchargés
+Licence / conditions : Conditions du corpus CLS et des sources à vérifier
+Source : https://github.com/getalp/Flaubert/blob/master/flue/README.md
+Limites : Books/DVD/music : sous-domaines d’une même famille. Pas un corpus de journaux.
+Priorité : complément
+
+D55 - Large Multi-Domain Arabic Sentiment Resources (AR)
+Volume : Environ 33 000 avis annoncés
+Origine : Films, hôtels, restaurants, produits
+Annotation : Annotations dérivées automatiquement des notes
+Accès : Dépôt auteur public ; non téléchargé
+Licence / conditions : Conditions du dépôt et des sources à vérifier
+Source : https://github.com/hadyelsahar/large-arabic-sentiment-analysis-resouces
+Limites : Polarité et domaines produits, pas émotions. Vérifier recouvrement avec corpus réutilisés ailleurs.
+Priorité : complément
+
+ÉMOTIONS FR
+=================================================================
+
+D56 - Universal Joy - sous-ensemble français (FR)
+Volume : 6 557 textes français récupérés
+Origine : Publications Facebook humaines avec un tag de ressenti choisi par leur auteur
+Annotation : Cinq émotions autodéclarées : colère, anticipation, peur, joie, tristesse
+Accès : Archive originale récupérée et sous-ensemble FR inspecté
+Licence / conditions : CC-BY-4.0 explicitement annoncée pour les données, distincte de GPL du code
+Source : https://github.com/sotlampr/universal-joy
+Limites : Seulement 22 textes étiquetés peur ; pas de surprise ni de dégoût dans le schéma ; ce sont des tags auteur, pas une annotation externe exhaustive.
+Priorité : prioritaire pour FR, annotation complémentaire
+
+D57 - GREMO-LING / DOVES (FR)
+Volume : 7 471 phrases récupérées, dont 3 810 marquées émotionnelles dans le fichier
+Origine : Transcriptions de 20 entretiens avec 8 patients
+Annotation : Annotations humaines émotionnalité, polarité, intensité et jusqu’à deux catégories émotionnelles
+Accès : Archive originale téléchargée et inspectée
+Licence / conditions : CC-BY-NC-4.0 dans la licence jointe aux données ; le code utilise une autre licence
+Source : https://git.unistra.fr/salome.klein/lrec_2026
+Limites : Domaine clinique spécifique ; pas d’ID patient dans le CSV, donc pas de split indépendant par patient démontré ; catégorie dégoût/lassitude ambiguë pour un dégoût strict et pas de surprise.
+Priorité : prioritaire FR, domaine séparé
+
+D58 - French emotion movie reviews - labels automatiques (FR)
+Volume : 10 971 critiques natives récupérées
+Origine : Critiques humaines du corpus Allociné
+Annotation : Labels primaire et secondaire générés par Claude Haiku 4.5, pas annotations humaines
+Accès : Fichiers train/validation/test récupérés à une révision figée, regroupés en augmentation entraînement uniquement
+Licence / conditions : CC-BY-4.0 annoncée par l’éditeur ; conditions Allociné conservées
+Source : https://huggingface.co/datasets/romainm4/french-emotion-movie-reviews
+Limites : Raisonnements générés exclus des caractéristiques ; pas de preuve d’évaluation humaine en français pour surprise/dégoût.
+Priorité : augmentation facultative, jamais test humain
+
+RESSOURCES ÉCARTÉES DU NOYAU RÉEL
+FreSaDa : Détection de satire dans la presse française, pas un corpus émotionnel. Référence antérieure trompeuse. https://github.com/adrianchifu/FreSaDa
+SenWave translatedFr : Traduction automatique de tweets anglais ; exclue du français natif. https://github.com/gitdevqiang/SenWave
+MDE égyptien 1 800 exemples : Mélange de textes arabes et de textes anglais traduits ; pas retenu comme corpus intégralement natif. https://github.com/esraa-mahmoudsaid/Classification-of-Mental-Disorders-in-Egyptian-dialect-of-Arabic
+MELD / partie Friends EmotionLines : Dialogues de fiction ; textes humains mais pas expériences personnelles spontanées. Pas dans le noyau réel du projet. https://affective-meld.github.io/
+Compilations et instructions MentalLLaMA : Distinguer les posts réels sous-jacents des explications/instructions générées ; ne pas compter les compilations comme nouveaux corpus. 

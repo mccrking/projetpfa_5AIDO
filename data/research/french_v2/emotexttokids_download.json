@@ -1,0 +1,17 @@
+{
+  "train": {
+    "url": "https://huggingface.co/datasets/TextToKids/EmoTextToKids-sentences/resolve/bd2e2b57cb6a6cf4ae85a274582c9f6c59c2db1c/data/train-00000-of-00001.parquet",
+    "sha256": "abd4a3db40057be6dd437d51f311adf3dd2eac03500c550401b28881491ce52f",
+    "bytes": 4045402
+  },
+  "validation": {
+    "url": "https://huggingface.co/datasets/TextToKids/EmoTextToKids-sentences/resolve/bd2e2b57cb6a6cf4ae85a274582c9f6c59c2db1c/data/validation-00000-of-00001.parquet",
+    "sha256": "87f4e8a50e5acb469b47c574825305bee7080e4e8bd476b547fd2b89c66a35dd",
+    "bytes": 571022
+  },
+  "test": {
+    "url": "https://huggingface.co/datasets/TextToKids/EmoTextToKids-sentences/resolve/bd2e2b57cb6a6cf4ae85a274582c9f6c59c2db1c/data/test-00000-of-00001.parquet",
+    "sha256": "99057a70867964136b8ca52e97b0acfdd93838376182713fde6b7640a5526a44",
+    "bytes": 1175133
+  }
+}

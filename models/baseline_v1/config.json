@@ -1,0 +1,57 @@
+{
+  "algorithm": "word/character TF-IDF + six masked binary logistic regressions",
+  "seed": 20261119,
+  "run_date_client": "2026-11-19",
+  "train_rows": 74727,
+  "french_weak_enabled": true,
+  "weak_weight": 0.25,
+  "english_weak_enabled": false,
+  "language_weight": "sqrt(max_core_language_count/core_language_count), capped at 4",
+  "feature_dimensions": 140000,
+  "fit_details": {
+    "joy": {
+      "positives": 25070,
+      "negatives": 30658,
+      "iterations": 8
+    },
+    "sadness": {
+      "positives": 9972,
+      "negatives": 54775,
+      "iterations": 8
+    },
+    "anger": {
+      "positives": 11002,
+      "negatives": 42109,
+      "iterations": 8
+    },
+    "fear": {
+      "positives": 2946,
+      "negatives": 46350,
+      "iterations": 8
+    },
+    "surprise": {
+      "positives": 10641,
+      "negatives": 42697,
+      "iterations": 8
+    },
+    "disgust": {
+      "positives": 5495,
+      "negatives": 45152,
+      "iterations": 9
+    }
+  },
+  "dataset_identity": {
+    "train": "4f4846a5abd6b1febdde2e00d686935f71ade5856b919fc7978a50c2fa5cd264",
+    "validation": "384efb0ca149168eb1f73c2d10aff858cacdeea4e106e0180fa01759f4420953",
+    "test": "65db624881ebcdb8d0be318a4f3bb01d9d0189923c4f15f6b2987a18b49c378a",
+    "french_augmentation": "0329cd9b0a334fbb70c5b7991454c853d04e85c1f6a1907864fc428b7b67d66e"
+  },
+  "selection": "Fixed C=2; thresholds tuned on validation only. Test untouched until saved model and thresholds.",
+  "dependencies": {
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  }
+}

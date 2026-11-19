@@ -1,0 +1,66 @@
+{
+  "version": "v2",
+  "date": "2026-11-19",
+  "status": "TRAINING_READY_NEW_NATIVE_FRENCH_HUMAN_SOURCE",
+  "parent_manifest_sha256": "e014fe9c7f8f9a07f400698e10a14d8e7ebbf604cb32dcaad1b2ff708cf9f5c9",
+  "files": {
+    "train.parquet": {
+      "sha256": "ba073077be8dacaf01168cea4ab0bd3288118da509a35cc9e3553dd41f9e3ace",
+      "bytes": 22918235
+    },
+    "validation.parquet": {
+      "sha256": "b166b16461e904d21b8fed9fb82f2f8eae8af649e8a42ccb0c825da2d7fe1fa6",
+      "bytes": 3418546
+    },
+    "test.parquet": {
+      "sha256": "36e70f204edddab83ef3b6b588faddfe3c784c155701f7a2b15eb00873e2ef5a",
+      "bytes": 7000027
+    },
+    "augmentation_train_only.parquet": {
+      "sha256": "525665e0b4318db771b9fb7ec9b5d0501c626233365ff7bbe697c567f90972d9",
+      "bytes": 5710670
+    },
+    "fresh_french_test.parquet": {
+      "sha256": "e04ad1ccc7f391899743393dd9cbe0f275d9629581e5b33544f5ec3165d46107",
+      "bytes": 1553348
+    }
+  },
+  "core_by_split": {
+    "train": 84022,
+    "validation": 12057,
+    "test": 24315
+  },
+  "new_native_rows_by_split": {
+    "train": 19176,
+    "test": 5504,
+    "validation": 2751
+  },
+  "weak_french_train_only_rows": 9881,
+  "new_validation_positive_counts": {
+    "joy": 107,
+    "sadness": 90,
+    "anger": 114,
+    "fear": 125,
+    "surprise": 100,
+    "disgust": 6
+  },
+  "deduplication": {
+    "protected_v1_rows": 102844,
+    "new_rows_rejected": 480,
+    "method": "NFKC/case/whitespace and word-sequence exact; MinHash64 .75 candidate retrieval, exact 3-word Jaccard >=.90 for >=8-word texts; new rows removed against every v1 split and used weak-FR row, then new holdouts prioritized.",
+    "limitation": "LSH is approximate and may miss near-duplicates. Source document grouping is reported by authors, not independently verified from unavailable IDs.",
+    "candidate_pairs_checked": 7
+  },
+  "evaluation_protocol": {
+    "fresh_test_source": "EmoTextToKids",
+    "legacy_test_status": "Already inspected during v1 error analysis; regression only, not a new blind test.",
+    "test_performance_not_used_for_selection": true
+  },
+  "limitations": [
+    "Native source domain differs from personal journals.",
+    "Disgust remains very rare; no robust six-class real-world guarantee.",
+    "Author license is recorded, not transferred to other parent sources.",
+    "Rare source categories are not semantically merged.",
+    "No clinical or prospective validation."
+  ]
+}

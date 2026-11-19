@@ -1,0 +1,14 @@
+{
+  "source": "EmoTextToKids",
+  "repository": "https://huggingface.co/datasets/TextToKids/EmoTextToKids-sentences",
+  "revision": "bd2e2b57cb6a6cf4ae85a274582c9f6c59c2db1c",
+  "paper": "https://aclanthology.org/2024.wassa-1.14/",
+  "authors": "Aline Étienne, Delphine Battistelli, Gwénolé Lecorvé",
+  "license": "cc-by-sa-4.0 in author card YAML; prose licensing section is unfilled",
+  "annotation": "Six human experts; paper task D explicitly supplies twelve binary categories; project selects the exact six basic categories.",
+  "input": "target_sentence only; previous/next sentences excluded from model features",
+  "split_protocol": "Official train/validation/test retained; paper says whole documents belong to one split. Document IDs are not provided in Parquet.",
+  "domains": "Children-oriented journalistic, encyclopedic and literary texts, not participant diaries.",
+  "mismatched_counts": "Downloaded split counts are 19560/2781/5570, differing from prose table 19553/2770/5588; both totals 27911. Actual file counts used.",
+  "citation": "Étienne et al. (2024), Emotion Identification for French in Written Texts: Considering Modes of Emotion Expression as a Step Towards Text Complexity Analysis, WASSA 2024."
+}
