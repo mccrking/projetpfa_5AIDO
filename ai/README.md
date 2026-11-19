@@ -71,14 +71,16 @@ La commande d'entraînement transformer exige CUDA et le modèle source en cache
 - Graphiques matplotlib : auto-évaluation en premier, scores IA distincts, fréquence interprétée uniquement comme usage.
 - Orchestrateur déterministe, borné à 100 entrées : `analyze_entry` ou `review_period`. Il ne constitue pas un agent autonome ni un LLM. Sa trace contient les outils, identifiants et états, jamais le journal brut.
 
-Un composant distinct, `ai/assistant.py`, consulte l'historique : statistiques d'humeur, thèmes, recherche textuelle, comparaison de deux périodes et bilan avec citations. Il propose une chaîne de règles et un sélecteur sémantique utilisant les représentations du transformer source, sans LLM génératif. Les réponses utilisent des gabarits FR/EN/AR alimentés exclusivement par les résultats des outils. La comparaison reproductible est `python -m ai.evaluate_assistant` ; ses 33 requêtes rédigées pour les tests ne sont pas une évaluation sur de vrais utilisateurs.
+Un composant distinct, `ai/assistant.py`, consulte l'historique : statistiques d'humeur, thèmes, recherche textuelle, comparaison de deux périodes et bilan avec citations. Il propose une chaîne de règles, un sélecteur sémantique et un sélecteur hybride qui contrôle les demandes explicites de recherche et de comparaison. Les réponses utilisent des gabarits FR/EN/AR alimentés exclusivement par les résultats des outils, sans LLM génératif. Le CLI utilise `--router hybrid` par défaut ; `rules` et `semantic` restent disponibles pour comparaison.
+
+L'expérience historique est conservée dans `models/assistant_evaluation.json`. Le benchmark versionné est `python -m ai.evaluate_assistant_v2` : il distingue les 33 demandes de développement des 51 demandes supplémentaires et vérifie les restitutions sur 30 fixtures de thèmes. Ces exemples fictifs contrôlent le logiciel et ne constituent pas une évaluation sur de vrais utilisateurs. Voir [les résultats](../models/ASSISTANT_V2.md) et [le contrat pour Ayman](CONTRAT_INTEGRATION.md).
 
 Chaque requête autorise au plus cinq appels en lecture seule, avec une échéance coopérative de 30 secondes vérifiée avant/après les opérations et dans les boucles. Le chargement initial est mesuré séparément. Une période ambiguë, une recherche sans mot-clé explicite ou une sélection incertaine demande une précision ou provoque une abstention. Les suppressions, modifications et demandes de diagnostic sont refusées. L'identité doit provenir de la future couche d'authentification : le module teste le filtrage par propriétaire, mais ne fournit pas encore cette authentification.
 
 Interface de consultation indépendante :
 
 ```powershell
-.\.venv-ai\Scripts\python.exe -m ai.assistant_cli --router semantic --request private/question.json --history private/history.json --actor-id IDENTITE_FOURNIE_PAR_LE_SERVEUR --output private/answer.json
+.\.venv-ai\Scripts\python.exe -m ai.assistant_cli --router hybrid --request private/question.json --history private/history.json --actor-id IDENTITE_FOURNIE_PAR_LE_SERVEUR --output private/answer.json
 ```
 
 L'historique est une liste d'entrées du même format, avec `owner_id` obligatoire pour chaque entrée accessible. La question contient `query`, `language`, `consent: true`, et peut préciser `period` / `comparison_period` (`start`, `end`, ISO) ainsi que `search_term`. Le propriétaire demandé ne peut pas remplacer l'identité de l'appelant. Les phrases et identifiants retournés sont privés et ne doivent pas être publiés.

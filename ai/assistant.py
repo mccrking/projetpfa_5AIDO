@@ -74,6 +74,32 @@ class SemanticRouter:
         return {'intent':intent if accepted else None,'method':'multilingual embedding prototype similarity',
                 'score':best,'margin':margin,'score_semantics':'cosine similarity, not calibrated confidence'}
 
+def explicit_tool_request(query):
+    """High precision command constraints; quoted journal content is not a command."""
+    command=re.sub(r'"[^"]*"|«[^»]*»|“[^”]*”|`[^`]*`',' ',query)
+    q=normalize(command)
+    compare_cue=re.search(r'compar\w*|confront\w*|contrast\w*|difference\w*|differ\w*|parallele|parallel|side by side|قارن|مقارن|فرق',q)
+    period_context=re.search(r'mood|humeur|rating|average|moyenn|periode|period|interval|date range|مزاج|المزاج|تقييم|الفتر|فترت|معدل|متوسط',q)
+    search_cue=re.search(r'retriev\w*|retrouv\w*|cherch\w*|\bsearch\b|\bfind\b|look up|ابحث|استخرج|العثور',q)
+    text_context=re.search(r'entr(?:y|ies|ees?)|passage|\btext(?:e|es|s)?\b|journal|notes|مذكر|نصوص|مقاطع',q)
+    term_context=re.search(r'contain|mention|\babout\b|\bword\b|\bterm\b|expression|contien|apparai|\bmot\b|\bterme\b|تحتوي|تذكر|وردت|كلم|عبار',q)
+    comparing=bool(compare_cue and period_context)
+    searching=bool(search_cue and text_context and term_context)
+    if comparing and searching:return {'intent':None,'requires_clarification':True,'reason':'multiple_explicit_actions'}
+    if comparing:return {'intent':'compare','reason':'explicit_comparison_with_period_or_rating_context'}
+    if searching:return {'intent':'search','reason':'explicit_retrieval_of_text_with_term_context'}
+    return None
+
+class HybridRouter:
+    """Semantic selection with explicit command constraints, not a generative agent."""
+    def __init__(self,semantic=None):self.semantic=semantic if semantic is not None else SemanticRouter()
+    def route(self,query):
+        semantic=self.semantic.route(query)
+        constraint=explicit_tool_request(query)
+        if constraint is not None:
+            return {**constraint,'method':'hybrid_explicit_constraint','semantic_decision':semantic}
+        return {**semantic,'method':'hybrid_semantic'}
+
 def parse_period(query,today,explicit=None):
     if explicit is not None:
         try:start=date.fromisoformat(explicit['start']);end=date.fromisoformat(explicit['end'])
@@ -150,7 +176,9 @@ class ConsultationAssistant:
         tools=HistoryTools(actor_id,owned,started+30)
         tools.check()
         intent=decision['intent']
-        if intent is None:return {'status':'abstained','reason':'uncertain_tool_selection','decision':decision,'tool_calls':0}
+        if intent is None:
+            clarify=decision.get('requires_clarification',False)
+            return {'status':'clarification_required' if clarify else 'abstained','reason':decision.get('reason','uncertain_tool_selection'),'decision':decision,'tool_calls':0}
         period=parse_period(query,today,request.get('period'))
         if period is None:return {'status':'clarification_required','reason':'explicit_period_required','decision':decision,'tool_calls':0}
         payload={}

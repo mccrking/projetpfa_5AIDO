@@ -21,6 +21,8 @@ Le module Python contient les classifieurs scikit-learn et transformers, les év
 - [Installation, commandes et limites du module](ai/README.md)
 - [Comparaison des premiers modèles](models/COMPARAISON.md)
 - [Amélioration du français et nouveau test indépendant](models/FRANCAIS_V2.md)
+- [Assistant, thèmes et citations : vérifications v2](models/ASSISTANT_V2.md)
+- [Contrat Python pour l'intégration backend](ai/CONTRAT_INTEGRATION.md)
 - [Provenance et préparation du corpus v2](data/release/v2/LISEZ_MOI.md)
 
 L'application mobile et le serveur ne sont pas encore développés. Le groupe a choisi de finaliser d'abord l'IA.
