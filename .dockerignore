@@ -1,0 +1,10 @@
+.git
+.env
+tmp
+.venv*
+data
+models
+mobile
+__pycache__
+.pytest_cache
+outputs

@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ressenti
+      POSTGRES_USER: ressenti
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate .env first}
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - journal_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ressenti -d ressenti"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      PFA_DATABASE_URL: postgresql+psycopg://ressenti:${POSTGRES_PASSWORD}@postgres:5432/ressenti
+      PFA_DATA_KEY: ${PFA_DATA_KEY:?Generate .env first}
+      PFA_ENABLE_AI: "false"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  journal_pg:

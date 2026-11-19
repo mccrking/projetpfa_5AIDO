@@ -16,7 +16,7 @@ Cette répartition décrit les responsabilités. Les commits et les pull request
 
 ## Livraison actuelle : module IA
 
-Le module Python contient les classifieurs scikit-learn et transformers, les évaluations par langue, les thèmes spaCy, les citations extractives, les tendances matplotlib et un assistant de consultation borné en lecture seule. L'authentification et la propriété des données devront être fournies par le futur backend.
+Le module Python contient les classifieurs scikit-learn et transformers, les évaluations par langue, les thèmes spaCy, les citations extractives, les tendances matplotlib et un assistant de consultation borné en lecture seule. Le backend assure désormais l'authentification et le contrôle de propriété des entrées qu'il transmet à l'IA.
 
 - [Installation, commandes et limites du module](ai/README.md)
 - [Comparaison des premiers modèles](models/COMPARAISON.md)
@@ -25,7 +25,7 @@ Le module Python contient les classifieurs scikit-learn et transformers, les év
 - [Contrat Python pour l'intégration backend](ai/CONTRAT_INTEGRATION.md)
 - [Provenance et préparation du corpus v2](data/release/v2/LISEZ_MOI.md)
 
-L'application mobile et le serveur ne sont pas encore développés. Le groupe a choisi de finaliser d'abord l'IA.
+Une première tranche du serveur est disponible dans [backend/README.md](backend/README.md) : comptes, journal chiffré, consentements, synchronisation et intégration IA. Les 12 tests API passent sur SQLite et PostgreSQL Docker ; le client mobile est développé sur sa branche dédiée. Cela ne constitue pas encore une application validée sur le terrain.
 
 ## Installer et vérifier le code
 
