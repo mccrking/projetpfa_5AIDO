@@ -1,4 +1,3 @@
-DATASET PFA - POINT D'ENTREE
 
 Version actuelle : data/release/v2/.
 Mode d'emploi complet : data/release/v2/LISEZ_MOI.md.
