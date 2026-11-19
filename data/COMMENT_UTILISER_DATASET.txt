@@ -1,36 +1,13 @@
-DATASET PFA - POINT D?ENTR?E
+DATASET PFA - POINT D'ENTREE
 
-Version actuelle : release/v2/ (les fichiers v1 restent conserv?s).
-Mode d?emploi et sources : release/v2/LISEZ_MOI.md et SOURCES_NEW.json.
-Effectifs et empreintes : release/v2/manifest.json.
-Contr?les ind?pendants : release/v2/validation_report.json.
+Version actuelle : data/release/v2/.
+Mode d'emploi complet : data/release/v2/LISEZ_MOI.md.
+Sources et licences : data/release/v2/SOURCES_NEW.json et data/release/v1/SOURCES.json.
+Effectifs et empreintes : data/release/v2/manifest.json.
+Controles : data/release/v2/validation_report.json.
+Commandes et limites IA : ai/README.md.
+Resultats : models/FRANCAIS_V2.md.
 
-Train principal : 84 022 textes.
-Augmentation fran?aise facultative : 9 881 textes r?els ? labels automatiques, poids 0,25 dans les runs v2.
-Total entra?n? par mod?le v2 : 93 903 textes.
-Validation : 12 057 textes, sans labels faibles.
-Nouveau test fran?ais : 5 504 textes humains natifs dans fresh_french_test.parquet.
-Test combin? : 24 315 textes, dont 18 811 anciens exemples v1 d?j? consult?s pour l?analyse des erreurs.
-Les r?sultats du nouveau test et de l?ancienne r?gression doivent ?tre pr?sent?s s?par?ment.
-
-LABELS
-Six cibles : joie, tristesse, col?re, peur, surprise, d?go?t.
-1 = positif annot? ; 0 = n?gatif annot? ; -1 = inconnu ? masquer, jamais ? remplacer par z?ro.
-Les sources dominantes ne fournissent pas de n?gatifs sur les autres ?motions.
-EmoTextToKids fournit un sch?ma explicitement binaire multi-?tiquette : les six cat?gories exactes sont s?lectionn?es.
-Six z?ros signifient absence des six cibles annot?es, pas n?cessairement absence d??motions complexes.
-Ne pas renommer une ?motion complexe en cat?gorie de base sans correspondance document?e.
-
-LIMITES
-Le nouveau corpus fran?ais est surtout journalistique, encyclop?dique et litt?raire pour enfants, diff?rent d?un journal personnel.
-Le d?go?t fran?ais reste rare : six positifs de validation, sortie provisoire exclue de l?affichage valid?.
-La surprise fran?aise dispose de 100 positifs de validation dans v2 ; elle ?tait absente du test fran?ais v1.
-La surprise arabe reste rare et la darija est exp?rimentale, ?valu?e s?par?ment.
-Aucun diagnostic, aucune efficacit? terrain ni une fiabilit? ? 100 % ne sont d?montr?s par ces fichiers.
-Les licences restent sp?cifiques aux sources : ne pas publier en bloc les textes de recherche soumis ? restrictions.
-
-UTILISATION
-python -m data.validate_french_v2
-Le constructeur python -m data.build_french_v2 est destin? ? une copie propre et refuse d??craser une version existante.
-Pour les mod?les et les commandes : ai/README.md ; r?sultats v1 : models/COMPARAISON.md ; r?sultats v2 : models/FRANCAIS_V2.md apr?s ?valuation.
-Le lot manuel de 1 800 textes dans readiness/ reste facultatif et n?est pas modifi?.
+Les corpus, annotations et poids restent locaux et hors Git.
+Les anciens fichiers v1 sont conserves.
+Le lot manuel de 1800 textes reste facultatif et inchange.
