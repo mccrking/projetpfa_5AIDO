@@ -28,9 +28,9 @@ def main():
        'fresh_french_model_choice_unchanged':chosen['fr']==selection['selected_by_language']['fr'],
        'limits':['Legacy-based operational decisions cannot be claimed as independent validation on those legacy cases.','The frozen fresh French evaluation remains the measurement of the originally selected French model.']}
     save_json(ROOT/'models/runtime_selection.json',result)
-    status_path=ROOT/'models/status.json';status=json.loads(status_path.read_text(encoding='utf-8'))
+    status_path=ROOT/'models/status.json';status=json.loads(status_path.read_text(encoding='utf-8')) if status_path.exists() else {}
     status['runtime_selected_by_language']=chosen;status['known_regression_fallbacks']=changes;save_json(status_path,status)
-    report_path=ROOT/'models/FRANCAIS_V2.md';report=report_path.read_text(encoding='utf-8')
+    report_path=ROOT/'models/FRANCAIS_V2.md';report=report_path.read_text(encoding='utf-8') if report_path.exists() else ''
     heading='## Exécution après contrôle des régressions'
     if heading not in report:
         lines=['',heading,'','La sélection expérimentale ci-dessus reste figée. Une décision opérationnelle distincte conserve le modèle précédent lorsqu’un candidat régresse sur les anciens cas déjà connus. Ce contrôle est effectué après évaluation et ne constitue pas une validation indépendante de ces langues. Le modèle français choisi avant le nouveau test reste inchangé.','',
