@@ -1,5 +1,6 @@
 import logging, sys, threading
 from pathlib import Path
+from fastapi import HTTPException
 from .journal import fail, to_core
 
 
@@ -47,6 +48,15 @@ class AIService:
             fail(429, "ai_busy", "Analysis service is busy; retry later")
         try:
             return callback()
+        except HTTPException:
+            raise
+        except Exception as exc:
+            # Third-party model exceptions may contain source text. Retain only
+            # their class, never their message or traceback, in server logs.
+            logging.getLogger("pfa").warning(
+                "ai_request_failed type=%s", type(exc).__name__
+            )
+            fail(503, "ai_unavailable", "Analysis could not be completed; retry later")
         finally:
             self.lock.release()
 

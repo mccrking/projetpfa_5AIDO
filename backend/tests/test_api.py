@@ -320,3 +320,20 @@ def test_failed_update_blocks_later_changes_on_same_entry(client):
         client.get("/entries/" + body["id"], headers=h).json()["data"]["text"]
         == "Changed on another device"
     )
+
+
+def test_model_failure_does_not_expose_journal_text(client, caplog):
+    h, _, _ = account(client)
+    enable(client, h, analysis=True, sync=False)
+    private = "Secret text embedded in a library exception"
+
+    class BrokenTools:
+        def run(self, request):
+            raise ValueError(private)
+
+    client.app.state.ai.state = "ready"
+    client.app.state.ai.tools = BrokenTools()
+    response = client.post("/analysis", headers=h, json=entry(private)["data"])
+    assert response.status_code == 503
+    assert private not in response.text and private not in caplog.text
+    assert "ai_request_failed type=ValueError" in caplog.text
