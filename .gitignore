@@ -51,6 +51,7 @@ models/**
 !models/comparison.json
 !models/assistant_evaluation.json
 !models/assistant_quality_v2.json
+!models/assistant_quality_v3.json
 !models/runtime_selection.json
 !models/v2_protocol.json
 !models/v2_selection.json

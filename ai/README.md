@@ -73,7 +73,13 @@ La commande d'entraînement transformer exige CUDA et le modèle source en cache
 
 Un composant distinct, `ai/assistant.py`, consulte l'historique : statistiques d'humeur, thèmes, recherche textuelle, comparaison de deux périodes et bilan avec citations. Il propose une chaîne de règles, un sélecteur sémantique et un sélecteur hybride qui contrôle les demandes explicites de recherche et de comparaison. Les réponses utilisent des gabarits FR/EN/AR alimentés exclusivement par les résultats des outils, sans LLM génératif. Le CLI utilise `--router hybrid` par défaut ; `rules` et `semantic` restent disponibles pour comparaison.
 
-L'expérience historique est conservée dans `models/assistant_evaluation.json`. Le benchmark versionné est `python -m ai.evaluate_assistant_v2` : il distingue les 33 demandes de développement des 51 demandes supplémentaires et vérifie les restitutions sur 30 fixtures de thèmes. Ces exemples fictifs contrôlent le logiciel et ne constituent pas une évaluation sur de vrais utilisateurs. Voir [les résultats](../models/ASSISTANT_V2.md) et [le contrat pour Ayman](CONTRAT_INTEGRATION.md).
+L'expérience historique est conservée dans `models/assistant_evaluation.json`. Le premier benchmark hybride est conservé dans `models/assistant_quality_v2.json` : 33 demandes connues et 51 demandes supplémentaires, avec 30 fixtures de thèmes. Les erreurs de ce passage ont ensuite servi à corriger les limites des mots arabes, les demandes hors périmètre et les commandes explicites ; les 84 requêtes sont désormais des cas de développement/régression. Le rapport courant est [la révision 3](../models/ASSISTANT_V3.md). Ces exemples fictifs contrôlent le logiciel et ne constituent pas une évaluation sur de vrais utilisateurs. Voir aussi [le contrat pour Ayman](CONTRAT_INTEGRATION.md).
+
+Les rapports existants ne sont pas écrasés. Le programme `python -m ai.evaluate_assistant_v3` refuse de remplacer un résultat déjà enregistré. Pour rejouer dans une nouvelle révision, avec le modèle source en cache :
+
+```powershell
+.\.venv-ai\Scripts\python.exe -c "from ai.evaluate_assistant_v2 import main; main(revision=4)"
+```
 
 Chaque requête autorise au plus cinq appels en lecture seule, avec une échéance coopérative de 30 secondes vérifiée avant/après les opérations et dans les boucles. Le chargement initial est mesuré séparément. Une période ambiguë, une recherche sans mot-clé explicite ou une sélection incertaine demande une précision ou provoque une abstention. Les suppressions, modifications et demandes de diagnostic sont refusées. L'identité doit provenir de la future couche d'authentification : le module teste le filtrage par propriétaire, mais ne fournit pas encore cette authentification.
 

@@ -74,9 +74,12 @@ class SemanticRouter:
         return {'intent':intent if accepted else None,'method':'multilingual embedding prototype similarity',
                 'score':best,'margin':margin,'score_semantics':'cosine similarity, not calibrated confidence'}
 
+def command_text(query):
+    return re.sub(r'"[^"]*"|«[^»]*»|“[^”]*”|`[^`]*`',' ',query)
+
 def explicit_tool_request(query):
     """High precision command constraints; quoted journal content is not a command."""
-    command=re.sub(r'"[^"]*"|«[^»]*»|“[^”]*”|`[^`]*`',' ',query)
+    command=command_text(query)
     q=normalize(command)
     compare_cue=re.search(r'compar\w*|confront\w*|contrast\w*|difference\w*|differ\w*|parallele|parallel|side by side|قارن|مقارن|فرق',q)
     period_context=re.search(r'mood|humeur|rating|average|moyenn|periode|period|interval|date range|مزاج|المزاج|تقييم|الفتر|فترت|معدل|متوسط',q)
@@ -88,6 +91,12 @@ def explicit_tool_request(query):
     if comparing and searching:return {'intent':None,'requires_clarification':True,'reason':'multiple_explicit_actions'}
     if comparing:return {'intent':'compare','reason':'explicit_comparison_with_period_or_rating_context'}
     if searching:return {'intent':'search','reason':'explicit_retrieval_of_text_with_term_context'}
+    if re.search(r'\bbilan\b|\bresum\w*|\bsynthes\w*|\bretrospect\w*|\bsummar\w*|\breview\b|\boverview\b|ملخص|لخص|حصيلة|مراجع',q):
+        return {'intent':'review','reason':'explicit_descriptive_review_request'}
+    quantitative=re.search(r'moyenn|averag|\bmean\b|\bscore\b|\brating|متوسط|معدل',q)
+    rating_context=re.search(r'humeur|ressenti|mood|rating|auto.?evaluation|self.?assessment|journal|مزاج|تقييم|مذكر',q)
+    if quantitative and rating_context:
+        return {'intent':'stats','reason':'explicit_self_rating_statistics_request'}
     return None
 
 class HybridRouter:
@@ -169,9 +178,14 @@ class ConsultationAssistant:
         validate_entries(owned)
         query=request.get('query');language=request.get('language')
         if language not in {'fr','en','ar'} or not isinstance(query,str) or not query.strip() or len(query)>2000:raise ValueError('Supported language and query required')
-        q=normalize(query)
-        if re.search(r'supprim|effac|delet|erase|احذف|امسح|modifi|عدّل|عدل|send|envoi|ارسل',q):return {'status':'refused','reason':'read_only_assistant','tool_calls':0}
+        q=normalize(command_text(query))
+        # Whole command tokens: the Arabic noun for an average (معدل) contains
+        # the letters of "modify" (عدل), but is not a modification request.
+        if re.search(r'\b(?:supprim\w*|effac\w*|delet\w*|eras\w*|modifi\w*|send|envoi\w*|احذف\w*|امسح\w*|عدل|ارسل\w*)\b',q):return {'status':'refused','reason':'read_only_assistant','tool_calls':0}
         if re.search(r'diagnos|medicament|medication|تشخيص|دواء',q):return {'status':'refused','reason':'no_clinical_assessment','tool_calls':0}
+        generates=re.search(r'^\s*(?:(?:please|can you|could you|peux-tu|peux tu|pouvez-vous)\s+)?(?:writ\w*|compos\w*|ecri\w*|redig\w*|اكتب)\b',q)
+        journal_scope=re.search(r'journal|diary|\bentr(?:y|ies|ees?)\b|notes|ecrits|bilan|resum|summar|review|مذكر|يوميات|ملخص',q)
+        if generates and not journal_scope:return {'status':'abstained','reason':'outside_supported_journal_scope','tool_calls':0}
         decision=self.router.route(query)
         tools=HistoryTools(actor_id,owned,started+30)
         tools.check()

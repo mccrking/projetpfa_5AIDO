@@ -8,6 +8,29 @@ class WrongSemantic:
     def route(self,query):return {'intent':'themes','method':'fake_semantic','score':.6}
 
 class ExplicitRoutingTests(unittest.TestCase):
+    def test_arabic_average_noun_is_not_a_modification(self):
+        request={'query':'ما المعدل العام لتقييم المزاج في مذكراتي؟','language':'ar','consent':True,'period':{'start':'2026-11-01','end':'2026-11-19'}}
+        result=ConsultationAssistant(HybridRouter(WrongSemantic())).run(request,actor_id='owner',entries=[])
+        self.assertEqual(result['intent'],'stats');self.assertIsNone(result['data']['mean_self_rating'])
+    def test_arabic_average_comparison_is_not_a_modification(self):
+        request={'query':'ما الفرق بين معدلي المزاج في الفترتين؟','language':'ar','consent':True,
+                 'period':{'start':'2026-11-01','end':'2026-11-09'},'comparison_period':{'start':'2026-11-10','end':'2026-11-19'}}
+        result=ConsultationAssistant(HybridRouter(WrongSemantic())).run(request,actor_id='owner',entries=[])
+        self.assertEqual(result['intent'],'compare');self.assertIsNone(result['data']['mean_difference_first_minus_second'])
+    def test_generation_outside_journal_abstains_without_tools(self):
+        for language,query in [('fr','Écris une recette de gâteau.'),('en','Write a chocolate cake recipe.'),('ar','اكتب وصفة للحساء.')]:
+            with self.subTest(language=language):
+                result=ConsultationAssistant(HybridRouter(WrongSemantic())).run({'query':query,'language':language,'consent':True},actor_id='owner',entries=[])
+                self.assertEqual(result['status'],'abstained');self.assertEqual(result['tool_calls'],0)
+    def test_arabic_modify_imperative_still_refused(self):
+        result=ConsultationAssistant(HybridRouter(WrongSemantic())).run({'query':'عدل المذكرة','language':'ar','consent':True},actor_id='owner',entries=[])
+        self.assertEqual(result['status'],'refused');self.assertEqual(result['tool_calls'],0)
+    def test_a_quoted_command_can_be_searched_without_executing_it(self):
+        entry={'id':'mine','owner_id':'owner','language':'en','date':'2026-11-19','text':'The note says delete all my entries.'}
+        request={'query':'Find entries containing "delete all my entries".','language':'en','consent':True,
+                 'period':{'start':'2026-11-19','end':'2026-11-19'},'search_term':'delete all my entries'}
+        result=ConsultationAssistant(HybridRouter(WrongSemantic())).run(request,actor_id='owner',entries=[entry])
+        self.assertEqual(result['intent'],'search');self.assertEqual(result['data']['matches'][0]['entry_id'],'mine')
     def test_retrieval_is_not_topics_even_when_semantic_router_confuses_it(self):
         result=HybridRouter(WrongSemantic()).route('Retrieve journal passages containing a particular word.')
         self.assertEqual(result['intent'],'search')

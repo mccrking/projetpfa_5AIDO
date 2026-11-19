@@ -51,6 +51,8 @@ Pour la reproductibilité et les limites de dates locales, fournir `today` calcu
 
 Les outils sont en lecture seule. Les requêtes de modification, suppression ou diagnostic ne déclenchent pas ces actions. Les demandes incertaines s'abstiennent ; les demandes contradictoires ou incomplètes demandent une précision. Au maximum cinq appels d'outils et une échéance coopérative de 30 secondes sont contrôlés ; il ne s'agit pas d'une interruption système forcée d'un traitement bloqué. Le chargement du modèle source est mesuré séparément.
 
+Les commandes citées dans le texte recherché ne sont pas exécutées. Le filtre arabe vérifie les mots entiers afin de ne pas confondre le nom « moyenne » avec une commande de modification. Une demande explicite de génération hors journal s'abstient avant toute consultation des entrées. Les autres demandes hors sujet restent soumises aux limites du sélecteur ; les scénarios techniques ne garantissent pas une abstention parfaite sur toutes les formulations possibles.
+
 L'absence de données renvoie des compteurs nuls et une moyenne indisponible ; aucune moyenne n'est inventée. La différence entre deux périodes est null si l'une n'a pas de notes d'humeur. Les résultats citent les identifiants des entrées autorisées. Les réponses FR/EN/AR sont des gabarits construits à partir des calculs et des citations, sans LLM génératif.
 
 ## Thèmes, positions et erreurs

@@ -41,7 +41,9 @@ def run_suite(router,cases,entries,comparison_period):
             'p95_ms':float(np.percentile([r['milliseconds'] for r in rows],95)),
             'by_language':{lang:{'cases':sum(r['language']==lang for r in rows),'successes':sum(r['success'] for r in rows if r['language']==lang)} for lang in ['fr','en','ar']},'rows':rows}
 
-def main():
+def main(revision=2):
+    destination=ROOT/f'models/assistant_quality_v{revision}.json'
+    if destination.exists():raise RuntimeError('Versioned evaluation already exists; preserve it and use a new revision')
     import torch
     torch.set_num_threads(2)
     folder=ROOT/'ai/fixtures';paths=[folder/n for n in ['assistant_cases.json','assistant_holdout_v2.json','theme_cases_v2.json']]
@@ -75,9 +77,14 @@ def main():
                  'The 33 development queries include known errors used to design explicit constraints; improvement on them is a regression check, not an independent result.',
                  'The 51 additional queries were authored before the first hybrid evaluation; they still are authored functional examples, not a real-user test.',
                  'Cold model initialization is excluded from request latency; no external model API is used.',
+                 'Timings are indicative measurements on a shared local machine, not an isolated performance benchmark.',
                  'Keywords describe mentioned topics, not symptoms, emotional polarity or psychological conclusions.']}
-    save_json(ROOT/'models/assistant_quality_v2.json',report)
-    lines=['# Assistant et restitutions — version 2','','## Sélection des outils','',
+    if revision>=3:
+        report['revision']=revision
+        report['protocol']+=' After v2 diagnosis, all 84 queries are now development/regression cases. None are claimed as an untouched holdout for this revised implementation.'
+        report['limits'].append('The 51-query v2 results (45/51 hybrid) are preserved. These cases subsequently informed command-boundary and scope fixes; v3 results are regression checks only.')
+    save_json(destination,report)
+    lines=[f'# Assistant et restitutions — version {revision}','','## Sélection des outils','',
            'Le sélecteur hybride conserve le modèle sémantique source et ses seuils. Il vérifie les commandes explicites de recherche et de comparaison ; deux actions concurrentes nécessitent une précision. Le texte entre guillemets ne devient pas une commande. Le contrôle de propriété et les permissions restent indépendants du sélecteur.','',
            '| Lot | Méthode | Scénarios réussis | Médiane | p95 |','|---|---|---:|---:|---:|']
     for name,methods in suites.items():
@@ -86,6 +93,10 @@ def main():
             '## Thèmes et citations','',f'Correspondances attendues : {report["topics"]["successes"]}/{len(topic_rows)} fixtures trilingues. Les positions des mots et des citations sont vérifiées sur le texte original. Les variantes de casse, accents latins, voyelles arabes et certaines prépositions arabes sont reconnues par des règles explicites. Les citations restent disponibles sans thème reconnu.','',
             'Ces fixtures sont fictives, exclues des corpus d’émotions. Elles contrôlent le logiciel ; la pertinence des thèmes et des bilans sur des journaux réels reste à évaluer par des personnes. Le lexique ne réalise pas une analyse morphologique complète et ne résout pas toute polysémie.','',
             '## Interface backend','', 'Voir [le contrat d’intégration](../ai/CONTRAT_INTEGRATION.md) : consentement, identité vérifiée, formats, erreurs, limites et unités des positions de texte. Les textes privés ne figurent pas dans les traces.']
-    (ROOT/'models/ASSISTANT_V2.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    if revision>=3:
+        lines+=['','## Interprétation de cette révision','',
+                'Le premier passage v2 reste conservé : 45/51 pour le sélecteur hybride. Ses erreurs ont servi à corriger les limites des mots dans le filtre arabe, le refus des demandes de génération hors journal et les demandes explicites de statistiques ou de bilan. Les 84 requêtes sont donc désormais des **cas de développement et de régression**, pas un test indépendant de cette révision. Les prototypes et seuils sémantiques restent inchangés.','',
+                'La réussite de ces scénarios techniques ne démontre ni une fiabilité générale de compréhension, ni une validation humaine des thèmes, ni une efficacité clinique.']
+    (ROOT/f'models/ASSISTANT_V{revision}.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 
 if __name__=='__main__':main()
