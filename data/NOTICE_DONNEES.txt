@@ -1,8 +1,0 @@
-Les fichiers présents dans raw/ sont des copies de travail pour inspection dans le cadre du PFA.
-Leur présence ne constitue pas une autorisation de redistribution, d’entraînement ou d’usage commercial.
-Consulter catalogue_datasets_reels.json et les sources originales pour les licences et restrictions.
-En particulier : EmoDIFT et HappyDB nécessitent une clarification de licence ; CARER est destiné à la recherche/éducation ; SenWave comporte une restriction de recherche non commerciale dans son README.
-Ne pas publier ce dossier de données brutes sans vérifier les conditions de chaque source.
-Les fichiers raw sont inchangés. Les empreintes SHA-256 et volumes constatés figurent dans research/audit_fichiers_publics.json.
-Les champs d’annotation automatique doivent rester distincts des annotations humaines.
-BRIGHTER comprend plusieurs pistes partageant des textes ; GoEmotions présente quelques doublons entre splits ; les jeux doivent être préparés avant toute évaluation.
