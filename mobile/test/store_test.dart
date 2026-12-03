@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -36,6 +37,43 @@ Map<String, dynamic> data(String text) => {
 };
 
 void main() {
+  test('Offline note and pending sync survive reopening SQLite', () async {
+    sqfliteFfiInit();
+    final directory = await Directory.systemTemp.createTemp(
+      'ressenti-offline-',
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    final path = '${directory.path}${Platform.pathSeparator}journal.db';
+    final vault = MemoryVault();
+    const owner = 'alice';
+    const text = 'A private note written while offline';
+
+    final originalDb = await databaseFactoryFfi.openDatabase(path);
+    late final List<Map<String, dynamic>> pending;
+    try {
+      await JournalStore.createSchema(originalDb);
+      final store = JournalStore(originalDb, vault);
+      await store.key(owner);
+      await store.save(owner, data(text));
+      pending = await store.changes(owner);
+      expect(pending.single['operation'], 'create');
+    } finally {
+      await originalDb.close();
+    }
+
+    final reopenedDb = await databaseFactoryFfi.openDatabase(path);
+    addTearDown(reopenedDb.close);
+    final reopenedStore = JournalStore(reopenedDb, vault);
+    final entry = (await reopenedStore.entries(owner)).single;
+    expect(entry['data']['text'], text);
+    expect(entry['id'], pending.single['entry_id']);
+    expect(await reopenedStore.changes(owner), pending);
+    for (final table in ['entries', 'outbox']) {
+      final row = (await reopenedDb.query(table)).single;
+      expect(row['payload'], isNot(contains(text)));
+    }
+  });
+
   test(
     'Photos stay encrypted locally and are removed with the entry',
     () async {
