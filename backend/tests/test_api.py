@@ -209,6 +209,66 @@ def test_idempotence_and_version_conflict(client):
     assert client.get("/entries/" + body["id"], headers=h).json()["data"]["sleep_hours"] == 8
 
 
+def test_offline_device_recovers_from_sync_conflict_without_overwriting(client):
+    online, _, credentials = account(client)
+    enable(client, online)
+    login = client.post(
+        "/auth/login",
+        json={key: credentials[key] for key in ("email", "password")},
+    )
+    assert login.status_code == 200
+    offline = {"Authorization": "Bearer " + login.json()["access_token"]}
+
+    original = entry("Initial journal text")
+    assert client.post("/entries", headers=online, json=original).status_code == 201
+    snapshot = client.post("/sync", headers=offline, json={}).json()
+    assert snapshot["changes"][0]["version"] == 1
+
+    url = "/entries/" + original["id"]
+    online_edit = {
+        "mutation_id": str(uuid4()),
+        "expected_version": 1,
+        "data": {**original["data"], "text": "Edited on the online device"},
+    }
+    assert client.put(url, headers=online, json=online_edit).json()["version"] == 2
+
+    offline_edit = {
+        "entry_id": original["id"],
+        "operation": "update",
+        "mutation_id": str(uuid4()),
+        "expected_version": 1,
+        "data": {**original["data"], "text": "Edited while offline"},
+    }
+    response = client.post(
+        "/sync",
+        headers=offline,
+        json={"after": snapshot["cursor"], "changes": [offline_edit]},
+    )
+    assert response.status_code == 200
+    conflict = response.json()
+    assert conflict["results"][0]["status"] == "rejected"
+    assert conflict["results"][0]["error"]["code"] == "version_conflict"
+    (current,) = conflict["changes"]
+    assert current["version"] == 2
+    assert current["data"]["text"] == online_edit["data"]["text"]
+    assert client.get(url, headers=online).json()["data"] == current["data"]
+
+    resolved = {
+        **offline_edit,
+        "mutation_id": str(uuid4()),
+        "expected_version": current["version"],
+    }
+    payload = {"after": conflict["cursor"], "changes": [resolved]}
+    accepted = client.post("/sync", headers=offline, json=payload).json()
+    replay = client.post("/sync", headers=offline, json=payload).json()
+    assert accepted["results"][0]["status"] == "applied"
+    assert accepted["results"][0]["version"] == 3
+    assert replay == accepted
+    saved = client.get(url, headers=online).json()
+    assert saved["version"] == 3
+    assert saved["data"]["text"] == resolved["data"]["text"]
+
+
 def test_sync_partial_failure_pagination_and_tombstone(client):
     h, _, _ = account(client)
     enable(client, h)
