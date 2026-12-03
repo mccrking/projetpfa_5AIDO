@@ -27,6 +27,7 @@ class SecureVault implements KeyVault {
 
 /// SQLite holds encrypted payloads. IDs, ownership and sync metadata stay visible.
 class JournalStore {
+  static const newEntryDraftId = 'new-entry';
   final Database db;
   final KeyVault vault;
   final AesGcm algorithm = AesGcm.with256bits();
@@ -34,9 +35,12 @@ class JournalStore {
   static Future<JournalStore> open(KeyVault vault) async {
     final db = await openDatabase(
       path.join(await getDatabasesPath(), 'ressenti.db'),
-      version: 1,
+      version: 2,
       onCreate: (db, version) async {
         await createSchema(db);
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) await createDraftSchema(db);
       },
     );
     return JournalStore(db, vault);
@@ -53,6 +57,61 @@ class JournalStore {
     await db.execute(
       'CREATE TABLE outbox (seq INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT NOT NULL, entry_id TEXT NOT NULL, mutation_id TEXT UNIQUE NOT NULL, payload TEXT NOT NULL)',
     );
+    await createDraftSchema(db);
+  }
+
+  static Future<void> createDraftSchema(Database db) => db.execute(
+    'CREATE TABLE IF NOT EXISTS drafts (owner TEXT NOT NULL, id TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(owner,id))',
+  );
+
+  Future<void> saveDraft(
+    String owner,
+    String id,
+    Map<String, dynamic> data,
+  ) async {
+    await db.insert('drafts', {
+      'owner': owner,
+      'id': id,
+      'payload': await seal(owner, data),
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
+  Future<Map<String, dynamic>?> readDraft(String owner, String id) async {
+    final rows = await db.query(
+      'drafts',
+      where: 'owner=? AND id=?',
+      whereArgs: [owner, id],
+    );
+    return rows.isEmpty
+        ? null
+        : unseal(owner, rows.single['payload'] as String);
+  }
+
+  Future<void> deleteDraft(String owner, String id) =>
+      db.delete('drafts', where: 'owner=? AND id=?', whereArgs: [owner, id]);
+
+  static String photoKey(String entryId) => 'photo:$entryId';
+
+  Future<void> savePhoto(String owner, String entryId, List<int> bytes) async {
+    if (bytes.isEmpty || bytes.length > 1024 * 1024) {
+      throw ArgumentError('Photo size outside the supported range');
+    }
+    final payload = await seal(owner, {'image': base64Encode(bytes)});
+    await db.transaction((tx) async {
+      final entry = await tx.query(
+        'entries',
+        columns: ['id'],
+        where: 'owner=? AND id=? AND deleted=0',
+        whereArgs: [owner, entryId],
+        limit: 1,
+      );
+      if (entry.isEmpty) throw StateError('Entry no longer exists');
+      await tx.insert('drafts', {
+        'owner': owner,
+        'id': photoKey(entryId),
+        'payload': payload,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    });
   }
 
   Future<SecretKey> key(String owner) async {
@@ -130,6 +189,7 @@ class JournalStore {
     String owner,
     Map<String, dynamic> data, {
     Map<String, dynamic>? existing,
+    bool clearNewEntryDraft = false,
   }) async {
     final id = existing?['id'] as String? ?? const Uuid().v4();
     final version = existing?['version'] as int? ?? 0;
@@ -166,6 +226,13 @@ class JournalStore {
         'mutation_id': mutation,
         'payload': operation,
       });
+      if (clearNewEntryDraft) {
+        await tx.delete(
+          'drafts',
+          where: 'owner=? AND id=?',
+          whereArgs: [owner, newEntryDraftId],
+        );
+      }
     });
   }
 
@@ -173,21 +240,53 @@ class JournalStore {
     String owner,
     String id,
     Map<String, dynamic> result,
-  ) async {
-    final row = (await db.query(
+  ) => _updateAnalysisPayload(owner, id, (payload) {
+    if (!_sameEstimate(payload['analysis'], result)) {
+      payload.remove('analysis_feedback');
+    }
+    payload['analysis'] = result;
+  });
+
+  bool _sameEstimate(Object? first, Object? second) {
+    if (first is! Map || second is! Map) return first == second;
+    // Single-entry analysis requests get a fresh server-generated ID.
+    final left = Map.of(first)..remove('entry_id');
+    final right = Map.of(second)..remove('entry_id');
+    return const DeepCollectionEquality().equals(left, right);
+  }
+
+  Future<void> setAnalysisFeedback(
+    String owner,
+    String id,
+    Map<String, dynamic>? feedback,
+  ) => _updateAnalysisPayload(owner, id, (payload) {
+    if (feedback == null) {
+      payload.remove('analysis_feedback');
+    } else {
+      if (payload['analysis'] is! Map) throw StateError('Analysis is missing');
+      payload['analysis_feedback'] = feedback;
+    }
+  });
+
+  Future<void> _updateAnalysisPayload(
+    String owner,
+    String id,
+    void Function(Map<String, dynamic>) update,
+  ) => db.transaction((tx) async {
+    final row = (await tx.query(
       'entries',
-      where: 'id=? AND owner=?',
+      where: 'id=? AND owner=? AND deleted=0',
       whereArgs: [id, owner],
     )).single;
-    final data = await unseal(owner, row['payload'] as String);
-    data['analysis'] = result;
-    await db.update(
+    final payload = await unseal(owner, row['payload'] as String);
+    update(payload);
+    await tx.update(
       'entries',
-      {'payload': await seal(owner, data)},
+      {'payload': await seal(owner, payload)},
       where: 'id=? AND owner=?',
       whereArgs: [id, owner],
     );
-  }
+  });
 
   Future<void> remove(String owner, Map<String, dynamic> entry) async {
     final queued = await db.query(
@@ -205,6 +304,11 @@ class JournalStore {
       'expected_version': expected,
     });
     await db.transaction((tx) async {
+      await tx.delete(
+        'drafts',
+        where: 'owner=? AND id=?',
+        whereArgs: [owner, photoKey(entry['id'] as String)],
+      );
       await tx.update(
         'entries',
         {
@@ -293,6 +397,13 @@ class JournalStore {
           whereArgs: [change['id'], owner],
         )).firstOrNull;
         if (row != null && row['pending'] == 1) continue;
+        if (change['deleted'] == true) {
+          await tx.delete(
+            'drafts',
+            where: 'owner=? AND id=?',
+            whereArgs: [owner, photoKey(change['id'] as String)],
+          );
+        }
         final previous = row == null
             ? null
             : await unseal(owner, row['payload'] as String);
@@ -302,14 +413,18 @@ class JournalStore {
               previous['data'],
               change['data'],
             );
+        final analysis =
+            change['analysis'] ?? (unchanged ? previous['analysis'] : null);
         await tx.insert('entries', {
           'id': change['id'],
           'owner': owner,
           'payload': await seal(owner, {
             'data': change['data'],
-            'analysis':
-                change['analysis'] ??
-                (unchanged ? previous['analysis'] : null),
+            'analysis': analysis,
+            if (unchanged &&
+                previous['analysis_feedback'] != null &&
+                _sameEstimate(analysis, previous['analysis']))
+              'analysis_feedback': previous['analysis_feedback'],
           }),
           'version': change['version'],
           'deleted': change['deleted'] == true ? 1 : 0,
@@ -346,6 +461,7 @@ class JournalStore {
   }
 
   Future<void> erase(String owner) async {
+    await db.delete('drafts', where: 'owner=?', whereArgs: [owner]);
     await db.delete('entries', where: 'owner=?', whereArgs: [owner]);
     await db.delete('cursors', where: 'owner=?', whereArgs: [owner]);
     await db.delete('outbox', where: 'owner=?', whereArgs: [owner]);

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:local_auth/local_auth.dart';
 
 import 'api.dart';
 import 'store.dart';
@@ -12,13 +13,20 @@ class JournalController extends ChangeNotifier {
   Map<String, dynamic>? user;
   List<Map<String, dynamic>> entries = [];
   String language = 'fr';
+  bool darkMode = false;
+  bool deviceLock = false;
+  final localAuth = LocalAuthentication();
   bool busy = false;
   JournalController(this.store, this.api, this.vault);
   String get owner => user!['id'] as String;
   bool get analysis => user?['analysis_enabled'] == true;
   bool get backup => user?['sync_enabled'] == true;
+  int get pendingCount =>
+      entries.where((entry) => entry['pending'] == 1).length;
   Future<void> restore() async {
     language = await vault.read('language') ?? 'fr';
+    darkMode = await vault.read('dark_mode') == 'true';
+    deviceLock = await vault.read('device_lock') == 'true';
     final raw = await vault.read('session');
     if (raw != null) {
       final session = jsonDecode(raw);
@@ -67,6 +75,22 @@ class JournalController extends ChangeNotifier {
   Future<void> setLanguage(String value) async {
     language = value;
     await persist();
+  }
+
+  Future<void> setDarkMode(bool value) async {
+    await vault.write('dark_mode', '$value');
+    darkMode = value;
+    notifyListeners();
+  }
+
+  Future<void> setDeviceLock(bool value, String reason) async {
+    if (!await localAuth.isDeviceSupported()) {
+      throw StateError('Device authentication is unavailable');
+    }
+    if (!await localAuth.authenticate(localizedReason: reason)) return;
+    await vault.write('device_lock', '$value');
+    deviceLock = value;
+    notifyListeners();
   }
 
   Future<void> reload() async {

@@ -37,6 +37,113 @@ Map<String, dynamic> data(String text) => {
 
 void main() {
   test(
+    'Photos stay encrypted locally and are removed with the entry',
+    () async {
+      final store = await testStore();
+      addTearDown(store.db.close);
+      await store.key('alice');
+      await store.save('alice', data('Journal with a photo'));
+      final entry = (await store.entries('alice')).single;
+      final identifier = entry['id'] as String;
+      final pending = await store.changes('alice');
+      final photo = [1, 5, 6, 12, 24, 48];
+      final photoKey = JournalStore.photoKey(identifier);
+      await store.savePhoto('alice', identifier, photo);
+      expect(await store.readDraft('alice', photoKey), {
+        'image': base64Encode(photo),
+      });
+      expect(await store.readDraft('bob', photoKey), isNull);
+      final row = (await store.db.query('drafts')).single;
+      expect(row['payload'], isNot(contains(base64Encode(photo))));
+      expect(await store.changes('alice'), pending);
+      await store.remove('alice', entry);
+      expect(await store.readDraft('alice', photoKey), isNull);
+      await expectLater(
+        store.savePhoto('alice', identifier, photo),
+        throwsStateError,
+      );
+    },
+  );
+
+  test(
+    'Analysis feedback stays local through sync and belongs to its result',
+    () async {
+      final store = await testStore();
+      addTearDown(store.db.close);
+      await store.key('alice');
+      final journal = data('Entry with an analysis');
+      await store.save('alice', journal);
+      final entry = (await store.entries('alice')).single;
+      final id = entry['id'] as String;
+      final originalQueue = await store.changes('alice');
+      final analysis = {
+        'status': 'estimated',
+        'emotions': ['joy'],
+      };
+      final feedback = {
+        'kind': 'correction',
+        'emotions': ['fear'],
+        'note': 'Mon propre ressenti',
+      };
+      await store.setAnalysis('alice', id, analysis);
+      await store.setAnalysisFeedback('alice', id, feedback);
+      expect(
+        (await store.entries('alice')).single['analysis_feedback'],
+        feedback,
+      );
+      expect((await store.entries('alice')).single['analysis'], analysis);
+      expect(await store.changes('alice'), originalQueue);
+      expect(
+        (await store.db.query('entries')).single['payload'],
+        isNot(contains(feedback['note'])),
+      );
+
+      await store.acceptSync('alice', {
+        'results': [
+          {
+            'entry_id': id,
+            'mutation_id': entry['mutation'],
+            'status': 'applied',
+            'version': 1,
+          },
+        ],
+        'changes': [
+          {
+            'id': id,
+            'data': journal,
+            'analysis': null,
+            'version': 1,
+            'deleted': false,
+          },
+        ],
+        'cursor': 1,
+      });
+      expect(
+        (await store.entries('alice')).single['analysis_feedback'],
+        feedback,
+      );
+      expect((await store.entries('alice')).single['analysis'], analysis);
+      expect(await store.changes('alice'), isEmpty);
+      await store.setAnalysis('alice', id, {
+        ...analysis,
+        'entry_id': 'new-request-id',
+      });
+      expect(
+        (await store.entries('alice')).single['analysis_feedback'],
+        feedback,
+      );
+      await store.setAnalysis('alice', id, {
+        'status': 'estimated',
+        'emotions': ['fear'],
+      });
+      expect(
+        (await store.entries('alice')).single['analysis_feedback'],
+        isNull,
+      );
+    },
+  );
+
+  test(
     'SQLite encrypts journal and outbox; accounts remain isolated',
     () async {
       final store = await testStore();

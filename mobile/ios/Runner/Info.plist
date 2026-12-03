@@ -2,6 +2,14 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choisir une photo pour une entrée de votre journal.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Transformer une dictée en texte pour votre journal.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Utiliser le microphone lorsque vous dictez une entrée.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Déverrouiller votre journal Ressenti.</string>
 	<key>CFBundleLocalizations</key>
 	<array><string>fr</string><string>en</string><string>ar</string></array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>

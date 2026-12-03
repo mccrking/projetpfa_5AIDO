@@ -1,3 +1,5 @@
+import 'ux_words.dart';
+
 const words = <String, List<String>>{
   'emotionAbstained': [
     'L’IA s’abstient : aucune émotion n’est retenue avec les seuils validés.',
@@ -264,4 +266,4 @@ const words = <String, List<String>>{
   'disgust': ['Dégoût', 'Disgust', 'اشمئزاز'],
 };
 String tr(String language, String key) =>
-    words[key]?[{'fr': 0, 'en': 1, 'ar': 2}[language] ?? 0] ?? key;
+    (uxWords[key] ?? words[key])?[{'fr': 0, 'en': 1, 'ar': 2}[language] ?? 0] ?? key;
