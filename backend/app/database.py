@@ -68,6 +68,16 @@ class Mutation(Base):
     result_json: Mapped[str] = mapped_column(Text)
 
 
+class JournalShare(Base):
+    __tablename__ = "journal_shares"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    owner_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    recipient_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    token_digest: Mapped[str | None] = mapped_column(unique=True)
+    selection: Mapped[str] = mapped_column(Text)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 def make_database(url):
     options = (
         {"connect_args": {"check_same_thread": False}}
