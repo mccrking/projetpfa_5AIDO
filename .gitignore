@@ -38,6 +38,9 @@ data/research/**
 data/release/**
 !data/release/v1/
 !data/release/v2/
+!data/release/v3/
+!data/release/v4/
+!data/release/v5/
 !data/release/*/manifest.json
 !data/release/*/label_mapping.json
 !data/release/*/SOURCES.json

@@ -9,8 +9,6 @@ from ai.transformer_model import *
 from ai.task_objective import dominant_targets,task_aware_loss
 from ai.threshold_policy import fit_policy,thresholds_for_rows
 
-DATA=ROOT/'data/release/v2'
-
 class TaskDataset(Dataset):
     def __init__(self,df):
         self.text=df.text.tolist();self.y=targets(df).astype(np.float32)
@@ -26,7 +24,7 @@ def finish_validation(folder,val,pv,config):
     save_json(folder/'config.json',config)
     save_json(folder/'training_complete.json',{'status':'TRAINING_AND_VALIDATION_COMPLETE_TEST_NOT_EVALUATED','seconds':config['training_validation_seconds']})
 
-def baseline(train,val,out):
+def baseline(train,val,out,release):
     import joblib
     from scipy.sparse import hstack
     from sklearn.feature_extraction.text import TfidfVectorizer
@@ -45,14 +43,14 @@ def baseline(train,val,out):
         print('Fitted',label,flush=True)
     pv=np.column_stack([m.predict_proba(xv)[:,1] for m in models]).astype(np.float32)
     config={'algorithm':'word/character TF-IDF + six masked logistic classifiers','train_rows':len(train),'french_weak_weight':.25,
-       'dataset_identity':dataset_identity(DATA),'feature_dimensions':x.shape[1],
+       'dataset_identity':dataset_identity(release),'feature_dimensions':x.shape[1],
        'training_validation_seconds':time.perf_counter()-start,'seed':SEED,
        'test_read_during_training':False,'dependencies':{p:importlib.metadata.version(p) for p in ['scikit-learn','numpy','pandas','joblib']}}
     policy=fit_policy(val,pv)
     joblib.dump({'word':word,'char':char,'models':models,'thresholds':np.array(policy['global']),'labels':LABELS,'config':config},out/'model.joblib',compress=3)
     finish_validation(out,val,pv,config)
 
-def transformer(train,val,out,args):
+def transformer(train,val,out,args,release):
     if not torch.cuda.is_available():raise RuntimeError('CUDA required')
     start=time.perf_counter();device=torch.device('cuda');torch.set_num_threads(4)
     random.seed(SEED);np.random.seed(SEED);torch.manual_seed(SEED);torch.cuda.manual_seed_all(SEED)
@@ -79,7 +77,7 @@ def transformer(train,val,out,args):
       'loss':'Observed multilabel BCE on non-dominant rows; CE among joy/sadness/anger/fear on dominant rows. Shared six logits; dominance is ranking supervision, never binary absence.',
       'binary_pos_weights':pw.tolist(),'dominant_class_weights':dw.tolist(),
       'checkpoint_selection':'Minimum mean validation task loss across en/fr/ar; no test access',
-      'dataset_identity':dataset_identity(DATA),'device':torch.cuda.get_device_name(0),'test_read_during_training':False,
+      'dataset_identity':dataset_identity(release),'device':torch.cuda.get_device_name(0),'test_read_during_training':False,
       'dependencies':{p:importlib.metadata.version(p) for p in ['torch','transformers','numpy','pandas']}}
     save_json(out/'config.json',config)
     best=float('inf');history=[];vy=targets(val).astype(np.float32);vd=dominant_targets(val)
@@ -114,13 +112,22 @@ def transformer(train,val,out,args):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--kind',choices=['baseline','transformer'],required=True)
+    parser.add_argument('--release', choices=['v2', 'v3', 'v4', 'v5'], default='v2')
     parser.add_argument('--epochs',type=int,default=2);parser.add_argument('--batch-size',type=int,default=64);args=parser.parse_args()
     if args.epochs<1 or args.batch_size<1:raise ValueError('Positive epochs and batch size required')
-    out=ROOT/'models'/(args.kind+'_v2');out.mkdir(parents=True,exist_ok=True)
-    if (out/'training_complete.json').exists():raise RuntimeError('Completed v2 artifacts already exist; use an explicit new version for another experiment')
-    train=read_split('train',True,DATA);val=read_split('validation',release=DATA)
-    if args.kind=='baseline':baseline(train,val,out)
-    else:transformer(train,val,out,args)
-    print(args.kind,'V2 TRAINING COMPLETE; tests not evaluated',flush=True)
+    release = ROOT / 'data/release' / args.release
+    if not (release / 'manifest.json').is_file():
+        parser.error(f'Prepare dataset {args.release} before training')
+    out = ROOT / 'models' / f'{args.kind}_{args.release}'
+    if (out / 'training_complete.json').exists():
+        raise RuntimeError(f'Completed {args.release} artifacts already exist')
+    train = read_split('train', True, release)
+    val = read_split('validation', release=release)
+    out.mkdir(parents=True, exist_ok=True)
+    if args.kind == 'baseline':
+        baseline(train, val, out, release)
+    else:
+        transformer(train, val, out, args, release)
+    print(args.kind, args.release, 'TRAINING COMPLETE; tests not evaluated', flush=True)
 
 if __name__=='__main__':main()

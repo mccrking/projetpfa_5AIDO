@@ -1,0 +1,60 @@
+{
+  "version": "v4",
+  "date": "2026-11-30",
+  "status": "TRAINING_DATA_PREPARED",
+  "parent": "v3",
+  "parent_manifest_sha256": "59e1fdffe02b00a007e4c53891fdafcfb8e329e3160552397c434b8d093b95d7",
+  "files": {
+    "train.parquet": {
+      "sha256": "d1e279d9282764932ba6ee8bae1fec1818695886649614fe911fe13990349345",
+      "bytes": 23541664
+    },
+    "validation.parquet": {
+      "sha256": "b166b16461e904d21b8fed9fb82f2f8eae8af649e8a42ccb0c825da2d7fe1fa6",
+      "bytes": 3418546
+    },
+    "test.parquet": {
+      "sha256": "36e70f204edddab83ef3b6b588faddfe3c784c155701f7a2b15eb00873e2ef5a",
+      "bytes": 7000027
+    },
+    "augmentation_train_only.parquet": {
+      "sha256": "525665e0b4318db771b9fb7ec9b5d0501c626233365ff7bbe697c567f90972d9",
+      "bytes": 5710670
+    },
+    "fresh_french_test.parquet": {
+      "sha256": "e04ad1ccc7f391899743393dd9cbe0f275d9629581e5b33544f5ec3165d46107",
+      "bytes": 1553348
+    }
+  },
+  "core_by_split": {
+    "train": 86358,
+    "validation": 12057,
+    "test": 24315
+  },
+  "weak_french_train_only_rows": 9881,
+  "new_training_rows": 810,
+  "source_counts": {
+    "source_train_rows": 8901,
+    "source_test_rows_reserved": 2227,
+    "source_test_comments_checked_for_overlap": 254,
+    "new_training_rows": 810,
+    "new_training_label_counts": {
+      "joy": 187,
+      "sadness": 140,
+      "anger": 142,
+      "fear": 128,
+      "surprise": 98,
+      "disgust": 115
+    },
+    "excluded_from_source_train": {
+      "exact_or_token_duplicate": 8,
+      "label_outside_project_schema": 604,
+      "near_duplicate_candidate": 1,
+      "no_arabic_letters_or_contact_pattern": 2,
+      "tweet_text_not_published": 7476
+    }
+  },
+  "deduplication": "NFKC/case/space equality; token equality; exhaustive 3-gram Jaccard ≥ 0.90 when both texts have at least eight words.",
+  "validation_protocol": "V3 validation, test and augmentation files are byte-identical. Published ArPanEmo test comments are excluded and checked for overlap.",
+  "trained": false
+}
