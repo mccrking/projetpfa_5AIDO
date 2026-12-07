@@ -45,7 +45,11 @@ def next_revision(db, owner):
 
 def apply_change(db, owner, change, cipher):
     mid = str(change.mutation_id)
-    fingerprint = cipher.fingerprint(change.model_dump(mode="json"))
+    snapshot = change.model_dump(mode="json")
+    data = snapshot.get("data")
+    if data is not None and data.get("sleep_hours") is None:
+        data.pop("sleep_hours", None)
+    fingerprint = cipher.fingerprint(snapshot)
     previous = db.get(Mutation, (owner, mid))
     if previous:
         if previous.fingerprint != fingerprint:
@@ -71,7 +75,7 @@ def apply_change(db, owner, change, cipher):
             updated_at=utcnow(),
             deleted=False,
             encrypted_payload=cipher.seal(
-                {"data": change.data.model_dump(mode="json"), "analysis": None}
+                {"data": data, "analysis": None}
             ),
         )
         db.add(row)
@@ -89,7 +93,7 @@ def apply_change(db, owner, change, cipher):
             "encrypted_payload": None
             if change.operation == "delete"
             else cipher.seal(
-                {"data": change.data.model_dump(mode="json"), "analysis": None}
+                {"data": data, "analysis": None}
             ),
         }
         changed = db.execute(

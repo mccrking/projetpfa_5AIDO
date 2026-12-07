@@ -12,7 +12,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy import select, delete
 from sqlalchemy.exc import IntegrityError
 from .config import Settings
-from .database import Base, User, SessionToken, Entry, make_database, utcnow, aware
+from .database import Base, User, SessionToken, Entry, JournalShare, make_database, utcnow, aware
 from .security import Cipher, passwords, new_token, token_hash
 from .schemas import (
     Register,
@@ -38,6 +38,7 @@ from .journal import (
     period_entries,
 )
 from .ai_service import AIService
+from .shares import share_routes
 
 
 def create_app(settings=None, ai_service=None):
@@ -122,6 +123,8 @@ def create_app(settings=None, ai_service=None):
         if not user.analysis_enabled:
             fail(403, "analysis_consent_required", "Explicit analysis consent required")
         return user
+
+    app.include_router(share_routes(database, actor, sync_actor, cipher))
 
     def profile(user):
         return {
@@ -211,6 +214,9 @@ def create_app(settings=None, ai_service=None):
     def consents(body: Consents, user=Depends(actor), db=Depends(database)):
         user.analysis_enabled = body.analysis_enabled
         user.sync_enabled = body.sync_enabled
+        if not body.sync_enabled:
+            db.flush()
+            db.execute(delete(JournalShare).where(JournalShare.owner_id == user.id))
         db.commit()
         return profile(user)
 

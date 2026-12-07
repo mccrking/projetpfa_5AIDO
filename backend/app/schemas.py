@@ -73,6 +73,7 @@ class EntryData(Strict):
     self_rating: int | None = Field(default=None, ge=1, le=5)
     stress: int | None = Field(default=None, ge=0, le=10)
     energy: int | None = Field(default=None, ge=0, le=10)
+    sleep_hours: int | None = Field(default=None, ge=0, le=24)
     tags: list[str] = Field(default_factory=list, max_length=10)
     declared_emotions: list[Emotion] = Field(default_factory=list, max_length=6)
 

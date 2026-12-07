@@ -65,6 +65,53 @@ def test_consent_defaults_and_required(client):
     assert client.post("/analysis", headers=h, json=entry()["data"]).status_code == 403
 
 
+def test_chosen_entry_share_revocation_and_edited_versions(client):
+    owner, _, _ = account(client)
+    other, _, _ = account(client, "other")
+    enable(client, owner)
+    first, second = entry("chosen entry"), entry("excluded entry")
+    for item in (first, second):
+        assert client.post("/entries", headers=owner, json=item).status_code == 201
+    selection = {"entries": [{"id": first["id"], "version": 1}]}
+    share = client.post("/shares", headers=owner, json=selection).json()
+    link = {"token": share["token"]}
+    response = client.post("/shares/read-link", json=link)
+    assert response.headers["cache-control"] == "no-store"
+    assert [row["text"] for row in response.json()["entries"]] == ["chosen entry"]
+    assert client.delete(f"/shares/{share['id']}", headers=other).status_code == 404
+    updated = {**first["data"], "text": "a later private edit"}
+    assert client.put(f"/entries/{first['id']}", headers=owner,
+                      json={"data": updated, "expected_version": 1}).status_code == 200
+    assert client.post("/shares/read-link", json=link).json() == {"entries": []}
+    assert client.post("/shares", headers=owner, json=selection).status_code == 409
+    assert client.delete(f"/shares/{share['id']}", headers=owner).status_code == 204
+    assert client.post("/shares/read-link", json=link).status_code == 404
+
+
+def test_professional_share_restricts_recipient_and_returns_only_measures(client):
+    owner, _, _ = account(client)
+    recipient, invite, _ = account(client, "recipient")
+    other, _, _ = account(client, "other")
+    enable(client, owner)
+    item = entry("private body")
+    item["data"]["sleep_hours"] = 7
+    assert client.post("/entries", headers=owner, json=item).status_code == 201
+    share = client.post("/shares", headers=owner, json={
+        "entries": [{"id": item["id"], "version": 1}], "recipient_id": invite["user"]["id"],
+    }).json()
+    assert share["token"] is None
+    endpoint = f"/shares/received/{share['id']}"
+    assert client.get(endpoint, headers=other).status_code == 404
+    assert client.get(endpoint).status_code == 401
+    assert client.get(endpoint, headers=recipient).json() == {"trends": [{
+        "journal_date": "2026-11-19", "self_rating": 4, "stress": None, "energy": None, "sleep_hours": 7,
+    }]}
+    enable(client, owner, sync=False)
+    assert client.get(endpoint, headers=recipient).status_code == 404
+    enable(client, owner)
+    assert client.get(endpoint, headers=recipient).status_code == 404
+
+
 def test_login_logout_and_password_not_stored(client):
     h, s, body = account(client)
     assert (
@@ -134,7 +181,9 @@ def test_idempotence_and_version_conflict(client):
     a = client.post("/entries", headers=h, json=body)
     b = client.post("/entries", headers=h, json=body)
     assert a.json() == b.json()
-    changed = {**body, "data": {**body["data"], "text": "Changed"}}
+    legacy_retry = {**body, "data": {**body["data"], "sleep_hours": None}}
+    assert client.post("/entries", headers=h, json=legacy_retry).json() == a.json()
+    changed = {**body, "data": {**body["data"], "text": "Changed", "sleep_hours": 8}}
     assert client.post("/entries", headers=h, json=changed).status_code == 409
     update = {
         "expected_version": 1,
@@ -157,6 +206,67 @@ def test_idempotence_and_version_conflict(client):
         client.get("/entries/" + body["id"], headers=h).json()["data"]["text"]
         == "Changed"
     )
+    assert client.get("/entries/" + body["id"], headers=h).json()["data"]["sleep_hours"] == 8
+
+
+def test_offline_device_recovers_from_sync_conflict_without_overwriting(client):
+    online, _, credentials = account(client)
+    enable(client, online)
+    login = client.post(
+        "/auth/login",
+        json={key: credentials[key] for key in ("email", "password")},
+    )
+    assert login.status_code == 200
+    offline = {"Authorization": "Bearer " + login.json()["access_token"]}
+
+    original = entry("Initial journal text")
+    assert client.post("/entries", headers=online, json=original).status_code == 201
+    snapshot = client.post("/sync", headers=offline, json={}).json()
+    assert snapshot["changes"][0]["version"] == 1
+
+    url = "/entries/" + original["id"]
+    online_edit = {
+        "mutation_id": str(uuid4()),
+        "expected_version": 1,
+        "data": {**original["data"], "text": "Edited on the online device"},
+    }
+    assert client.put(url, headers=online, json=online_edit).json()["version"] == 2
+
+    offline_edit = {
+        "entry_id": original["id"],
+        "operation": "update",
+        "mutation_id": str(uuid4()),
+        "expected_version": 1,
+        "data": {**original["data"], "text": "Edited while offline"},
+    }
+    response = client.post(
+        "/sync",
+        headers=offline,
+        json={"after": snapshot["cursor"], "changes": [offline_edit]},
+    )
+    assert response.status_code == 200
+    conflict = response.json()
+    assert conflict["results"][0]["status"] == "rejected"
+    assert conflict["results"][0]["error"]["code"] == "version_conflict"
+    (current,) = conflict["changes"]
+    assert current["version"] == 2
+    assert current["data"]["text"] == online_edit["data"]["text"]
+    assert client.get(url, headers=online).json()["data"] == current["data"]
+
+    resolved = {
+        **offline_edit,
+        "mutation_id": str(uuid4()),
+        "expected_version": current["version"],
+    }
+    payload = {"after": conflict["cursor"], "changes": [resolved]}
+    accepted = client.post("/sync", headers=offline, json=payload).json()
+    replay = client.post("/sync", headers=offline, json=payload).json()
+    assert accepted["results"][0]["status"] == "applied"
+    assert accepted["results"][0]["version"] == 3
+    assert replay == accepted
+    saved = client.get(url, headers=online).json()
+    assert saved["version"] == 3
+    assert saved["data"]["text"] == resolved["data"]["text"]
 
 
 def test_sync_partial_failure_pagination_and_tombstone(client):
