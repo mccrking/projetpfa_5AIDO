@@ -1,0 +1,404 @@
+{
+  "labels": [
+    "joy",
+    "sadness",
+    "anger",
+    "fear",
+    "surprise",
+    "disgust"
+  ],
+  "global": [
+    0.550000011920929,
+    0.4000000059604645,
+    0.4749999940395355,
+    0.675000011920929,
+    0.5249999761581421,
+    0.4749999940395355
+  ],
+  "global_tuning": {
+    "joy": {
+      "threshold": 0.5500000000000003,
+      "validation_f1": 0.7914572864321608,
+      "positives": 2442,
+      "negatives": 6296
+    },
+    "sadness": {
+      "threshold": 0.4000000000000001,
+      "validation_f1": 0.509478672985782,
+      "positives": 1063,
+      "negatives": 10351
+    },
+    "anger": {
+      "threshold": 0.47500000000000014,
+      "validation_f1": 0.5668700140778977,
+      "positives": 1003,
+      "negatives": 7735
+    },
+    "fear": {
+      "threshold": 0.6750000000000003,
+      "validation_f1": 0.5778894472361809,
+      "positives": 355,
+      "negatives": 8383
+    },
+    "surprise": {
+      "threshold": 0.5250000000000001,
+      "validation_f1": 0.5675232367413887,
+      "positives": 792,
+      "negatives": 7946
+    },
+    "disgust": {
+      "threshold": 0.47500000000000014,
+      "validation_f1": 0.4345679012345679,
+      "positives": 161,
+      "negatives": 8462
+    }
+  },
+  "minimum_positives": 30,
+  "minimum_negatives": 30,
+  "by_language": {
+    "ar": {
+      "thresholds": [
+        0.699999988079071,
+        0.574999988079071,
+        0.699999988079071,
+        0.8500000238418579,
+        0.5249999761581421,
+        0.4000000059604645
+      ],
+      "labels": {
+        "joy": {
+          "status": "language_validated",
+          "positives": 69,
+          "negatives": 165,
+          "threshold": 0.699999988079071
+        },
+        "sadness": {
+          "status": "language_validated",
+          "positives": 220,
+          "negatives": 1317,
+          "threshold": 0.574999988079071
+        },
+        "anger": {
+          "status": "language_validated",
+          "positives": 98,
+          "negatives": 136,
+          "threshold": 0.699999988079071
+        },
+        "fear": {
+          "status": "language_validated",
+          "positives": 43,
+          "negatives": 191,
+          "threshold": 0.8500000238418579
+        },
+        "surprise": {
+          "status": "global_fallback_insufficient_local_support",
+          "positives": 2,
+          "negatives": 232,
+          "threshold": 0.5249999761581421
+        },
+        "disgust": {
+          "status": "language_validated",
+          "positives": 47,
+          "negatives": 187,
+          "threshold": 0.4000000059604645
+        }
+      },
+      "tuning": {
+        "joy": {
+          "threshold": 0.7000000000000003,
+          "validation_f1": 0.7737226277372263,
+          "positives": 69,
+          "negatives": 165
+        },
+        "sadness": {
+          "threshold": 0.5750000000000002,
+          "validation_f1": 0.5159914712153518,
+          "positives": 220,
+          "negatives": 1317
+        },
+        "anger": {
+          "threshold": 0.7000000000000003,
+          "validation_f1": 0.81,
+          "positives": 98,
+          "negatives": 136
+        },
+        "fear": {
+          "threshold": 0.8500000000000003,
+          "validation_f1": 0.8051948051948052,
+          "positives": 43,
+          "negatives": 191
+        },
+        "surprise": {
+          "threshold": 0.6750000000000003,
+          "validation_f1": 0.2222222222222222,
+          "positives": 2,
+          "negatives": 232
+        },
+        "disgust": {
+          "threshold": 0.4000000000000001,
+          "validation_f1": 0.5405405405405406,
+          "positives": 47,
+          "negatives": 187
+        }
+      }
+    },
+    "ary": {
+      "thresholds": [
+        0.17499999701976776,
+        0.4000000059604645,
+        0.32499998807907104,
+        0.675000011920929,
+        0.42500001192092896,
+        0.4749999940395355
+      ],
+      "labels": {
+        "joy": {
+          "status": "language_validated",
+          "positives": 50,
+          "negatives": 217,
+          "threshold": 0.17499999701976776
+        },
+        "sadness": {
+          "status": "language_validated",
+          "positives": 41,
+          "negatives": 226,
+          "threshold": 0.4000000059604645
+        },
+        "anger": {
+          "status": "language_validated",
+          "positives": 63,
+          "negatives": 204,
+          "threshold": 0.32499998807907104
+        },
+        "fear": {
+          "status": "global_fallback_insufficient_local_support",
+          "positives": 20,
+          "negatives": 247,
+          "threshold": 0.675000011920929
+        },
+        "surprise": {
+          "status": "language_validated",
+          "positives": 39,
+          "negatives": 228,
+          "threshold": 0.42500001192092896
+        },
+        "disgust": {
+          "status": "global_fallback_insufficient_local_support",
+          "positives": 11,
+          "negatives": 256,
+          "threshold": 0.4749999940395355
+        }
+      },
+      "tuning": {
+        "joy": {
+          "threshold": 0.17500000000000004,
+          "validation_f1": 0.4523809523809524,
+          "positives": 50,
+          "negatives": 217
+        },
+        "sadness": {
+          "threshold": 0.4000000000000001,
+          "validation_f1": 0.5,
+          "positives": 41,
+          "negatives": 226
+        },
+        "anger": {
+          "threshold": 0.32500000000000007,
+          "validation_f1": 0.5217391304347826,
+          "positives": 63,
+          "negatives": 204
+        },
+        "fear": {
+          "threshold": 0.7250000000000003,
+          "validation_f1": 0.5490196078431373,
+          "positives": 20,
+          "negatives": 247
+        },
+        "surprise": {
+          "threshold": 0.4250000000000001,
+          "validation_f1": 0.42105263157894735,
+          "positives": 39,
+          "negatives": 228
+        },
+        "disgust": {
+          "threshold": 0.47500000000000014,
+          "validation_f1": 0.17647058823529413,
+          "positives": 11,
+          "negatives": 256
+        }
+      }
+    },
+    "en": {
+      "thresholds": [
+        0.550000011920929,
+        0.4000000059604645,
+        0.4749999940395355,
+        0.675000011920929,
+        0.5249999761581421,
+        0.550000011920929
+      ],
+      "labels": {
+        "joy": {
+          "status": "language_validated",
+          "positives": 2216,
+          "negatives": 3270,
+          "threshold": 0.550000011920929
+        },
+        "sadness": {
+          "status": "language_validated",
+          "positives": 712,
+          "negatives": 6147,
+          "threshold": 0.4000000059604645
+        },
+        "anger": {
+          "status": "language_validated",
+          "positives": 728,
+          "negatives": 4758,
+          "threshold": 0.4749999940395355
+        },
+        "fear": {
+          "status": "language_validated",
+          "positives": 167,
+          "negatives": 5319,
+          "threshold": 0.675000011920929
+        },
+        "surprise": {
+          "status": "language_validated",
+          "positives": 651,
+          "negatives": 4835,
+          "threshold": 0.5249999761581421
+        },
+        "disgust": {
+          "status": "language_validated",
+          "positives": 97,
+          "negatives": 5274,
+          "threshold": 0.550000011920929
+        }
+      },
+      "tuning": {
+        "joy": {
+          "threshold": 0.5500000000000003,
+          "validation_f1": 0.8152372262773723,
+          "positives": 2216,
+          "negatives": 3270
+        },
+        "sadness": {
+          "threshold": 0.4000000000000001,
+          "validation_f1": 0.5370813397129187,
+          "positives": 712,
+          "negatives": 6147
+        },
+        "anger": {
+          "threshold": 0.47500000000000014,
+          "validation_f1": 0.5585241730279898,
+          "positives": 728,
+          "negatives": 4758
+        },
+        "fear": {
+          "threshold": 0.6750000000000003,
+          "validation_f1": 0.5441860465116279,
+          "positives": 167,
+          "negatives": 5319
+        },
+        "surprise": {
+          "threshold": 0.5250000000000001,
+          "validation_f1": 0.5769230769230769,
+          "positives": 651,
+          "negatives": 4835
+        },
+        "disgust": {
+          "threshold": 0.5500000000000003,
+          "validation_f1": 0.4824120603015075,
+          "positives": 97,
+          "negatives": 5274
+        }
+      }
+    },
+    "fr": {
+      "thresholds": [
+        0.32499998807907104,
+        0.3499999940395355,
+        0.4000000059604645,
+        0.574999988079071,
+        0.699999988079071,
+        0.4749999940395355
+      ],
+      "labels": {
+        "joy": {
+          "status": "language_validated",
+          "positives": 107,
+          "negatives": 2644,
+          "threshold": 0.32499998807907104
+        },
+        "sadness": {
+          "status": "language_validated",
+          "positives": 90,
+          "negatives": 2661,
+          "threshold": 0.3499999940395355
+        },
+        "anger": {
+          "status": "language_validated",
+          "positives": 114,
+          "negatives": 2637,
+          "threshold": 0.4000000059604645
+        },
+        "fear": {
+          "status": "language_validated",
+          "positives": 125,
+          "negatives": 2626,
+          "threshold": 0.574999988079071
+        },
+        "surprise": {
+          "status": "language_validated",
+          "positives": 100,
+          "negatives": 2651,
+          "threshold": 0.699999988079071
+        },
+        "disgust": {
+          "status": "global_fallback_insufficient_local_support",
+          "positives": 6,
+          "negatives": 2745,
+          "threshold": 0.4749999940395355
+        }
+      },
+      "tuning": {
+        "joy": {
+          "threshold": 0.32500000000000007,
+          "validation_f1": 0.41414141414141414,
+          "positives": 107,
+          "negatives": 2644
+        },
+        "sadness": {
+          "threshold": 0.3500000000000001,
+          "validation_f1": 0.3333333333333333,
+          "positives": 90,
+          "negatives": 2661
+        },
+        "anger": {
+          "threshold": 0.4000000000000001,
+          "validation_f1": 0.4507042253521127,
+          "positives": 114,
+          "negatives": 2637
+        },
+        "fear": {
+          "threshold": 0.5750000000000002,
+          "validation_f1": 0.6097560975609756,
+          "positives": 125,
+          "negatives": 2626
+        },
+        "surprise": {
+          "threshold": 0.7000000000000003,
+          "validation_f1": 0.6309523809523809,
+          "positives": 100,
+          "negatives": 2651
+        },
+        "disgust": {
+          "threshold": 0.4000000000000001,
+          "validation_f1": 0.1111111111111111,
+          "positives": 6,
+          "negatives": 2745
+        }
+      }
+    }
+  }
+}

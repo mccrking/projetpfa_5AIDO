@@ -1,0 +1,13 @@
+{
+  "source": "crowd-enVENT",
+  "archive": "https://www.romanklinger.de/data-sets/crowd-enVent2023.zip",
+  "archive_sha256": "61c22527795669a0556df8d7441d3a7bf13ef8b2266b0433881645e92bf885e6",
+  "paper": "https://aclanthology.org/2023.cl-1.1/",
+  "citation": "Enrica Troiano, Laura Oberländer and Roman Klinger (2023). Dimensional Modeling of Emotions in Text with Appraisal Theories. Computational Linguistics 49(1), 1–72.",
+  "license": "CC BY 4.0 for the corpus, according to LICENSE.txt in the author archive",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "origin": "English accounts of events participants experienced, written in response to emotion prompts.",
+  "training_input": "Writer event description; exact leading prompted first-person emotion phrases are removed where detected.",
+  "supervision": "The selected emotion is positive. The other five labels are unknown. Prior-emotion ratings and other metadata are excluded.",
+  "limitations": "Prompted event accounts do not establish diary-domain performance. Labels are self-reports and sample selection is guided by emotion prompts."
+}

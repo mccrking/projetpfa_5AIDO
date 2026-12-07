@@ -1,0 +1,81 @@
+{
+  "source": "MDER-MA version 1",
+  "authors": [
+    "Soufiane Ouali",
+    "Said El Garouani"
+  ],
+  "doi": "10.17632/yzsw3ff6rn.1",
+  "release": "https://data.mendeley.com/datasets/yzsw3ff6rn/1",
+  "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12433488/",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "mirror": "https://huggingface.co/datasets/FatimahEmadEldin/Moroccan-Arabic-Multimodal-Emotion-Recognition",
+  "mirror_revision": "4a9e6b02b78516ac50109cc2816386ac699aff95",
+  "inputs": {
+    "train": {
+      "url": "https://huggingface.co/datasets/FatimahEmadEldin/Moroccan-Arabic-Multimodal-Emotion-Recognition/resolve/4a9e6b02b78516ac50109cc2816386ac699aff95/metadata_train.csv",
+      "sha256": "563439100505ceadb5531e127978dde5d9b9f06bac07fb046fffa3172298a196"
+    },
+    "validation": {
+      "url": "https://huggingface.co/datasets/FatimahEmadEldin/Moroccan-Arabic-Multimodal-Emotion-Recognition/resolve/4a9e6b02b78516ac50109cc2816386ac699aff95/metadata_validation.csv",
+      "sha256": "aac7362bd6eaf16d9f63c6cad6a001aef2c639ce331cd13a0acc72adbd4343a4"
+    },
+    "test": {
+      "url": "https://huggingface.co/datasets/FatimahEmadEldin/Moroccan-Arabic-Multimodal-Emotion-Recognition/resolve/4a9e6b02b78516ac50109cc2816386ac699aff95/metadata_test.csv",
+      "sha256": "15628712ef915567b0c440da44f14829163fc9f1fa2ef7e2c060dbc8908818c9"
+    }
+  },
+  "language": "Moroccan Arabic (ary)",
+  "label_origin": "Human annotations of speech clips paired with their manual Darija transcriptions.",
+  "label_mapping": {
+    "Happy": "joy",
+    "Sad": "sadness",
+    "Angry": "anger",
+    "Neutral": "neutral"
+  },
+  "split_handling": "Retained published mirror split membership and verified disjoint speaker keys. Removed unusable rows, duplicate texts and near matches across splits and against V4. Order of priority: V4 files, MDER-MA test, validation, train.",
+  "v4_reference_manifest_sha256": "aa051e7328bac6ce2aa720b96d3e4296db65a34b661286dd6f7455ab645e1bc8",
+  "splits": {
+    "test": {
+      "original_rows": 158,
+      "exported_rows": 155,
+      "emotions": {
+        "anger": 42,
+        "joy": 63,
+        "neutral": 29,
+        "sadness": 21
+      },
+      "exclusions": {
+        "missing_transcript": 3
+      },
+      "sha256": "c999c947530f03f15fa8018e20108d57ab1c621fcceaae1ecd2a0928dc191bad"
+    },
+    "validation": {
+      "original_rows": 49,
+      "exported_rows": 49,
+      "emotions": {
+        "anger": 24,
+        "joy": 9,
+        "sadness": 16
+      },
+      "exclusions": {},
+      "sha256": "fbde146aac0537ef5043d65e36c73a2a129744a13ee7d94e623178e1419c1436"
+    },
+    "train": {
+      "original_rows": 1009,
+      "exported_rows": 998,
+      "emotions": {
+        "anger": 198,
+        "joy": 227,
+        "neutral": 270,
+        "sadness": 303
+      },
+      "exclusions": {
+        "exact_or_token_duplicate": 11
+      },
+      "sha256": "369f0bc0cf72e99533ed6c06582e04134c961ce08983209319609bef7afcec46"
+    }
+  },
+  "export_sha256": "479552f48827ddcb2fe55b24cbf4bff7f28e9ae861bdf916549eaf7554356515",
+  "training_supervision": "Use the annotated speech emotion as a single positive target. Other labels are unknown. Exclude neutral, validation and test rows."
+}

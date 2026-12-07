@@ -1,0 +1,58 @@
+{
+  "version": "v3",
+  "date": "2026-11-30",
+  "status": "TRAINING_DATA_PREPARED",
+  "parent": "v2",
+  "parent_manifest_sha256": "1d37aeb490291478dc360a6cefee8b05e44bf1b4987af208473c0c1e7abdc996",
+  "files": {
+    "train.parquet": {
+      "sha256": "079e569c54148f02b0d7fe11e359f8b1d34cef62993987932d0058e7eb6c0f47",
+      "bytes": 23303031
+    },
+    "validation.parquet": {
+      "sha256": "b166b16461e904d21b8fed9fb82f2f8eae8af649e8a42ccb0c825da2d7fe1fa6",
+      "bytes": 3418546
+    },
+    "test.parquet": {
+      "sha256": "36e70f204edddab83ef3b6b588faddfe3c784c155701f7a2b15eb00873e2ef5a",
+      "bytes": 7000027
+    },
+    "augmentation_train_only.parquet": {
+      "sha256": "525665e0b4318db771b9fb7ec9b5d0501c626233365ff7bbe697c567f90972d9",
+      "bytes": 5710670
+    },
+    "fresh_french_test.parquet": {
+      "sha256": "e04ad1ccc7f391899743393dd9cbe0f275d9629581e5b33544f5ec3165d46107",
+      "bytes": 1553348
+    }
+  },
+  "core_by_split": {
+    "train": 85548,
+    "validation": 12057,
+    "test": 24315
+  },
+  "weak_french_train_only_rows": 9881,
+  "source_rows": 6600,
+  "source_reader_rated_rows": 1200,
+  "source_reader_rated_writers": 1200,
+  "new_training_rows": 1526,
+  "new_training_label_counts": {
+    "anger": 301,
+    "disgust": 252,
+    "fear": 262,
+    "joy": 252,
+    "sadness": 224,
+    "surprise": 235
+  },
+  "cleaned_prompt_prefixes_in_training": 281,
+  "excluded": {
+    "exact_or_token_duplicate": 24,
+    "fewer_than_four_words": 34,
+    "outside_six_labels": 1568,
+    "reader_rated_author": 2248,
+    "reader_rated_text": 1200
+  },
+  "deduplication": "NFKC/case/space equality; token equality; exhaustive 3-gram Jaccard ≥ 0.90 when both texts have at least eight words.",
+  "validation_protocol": "V2 validation, test and augmentation Parquet files are byte-identical. No reader-rated source writer was used for training.",
+  "trained": false
+}

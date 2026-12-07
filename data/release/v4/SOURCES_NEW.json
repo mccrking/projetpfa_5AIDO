@@ -1,0 +1,16 @@
+{
+  "source": "ArPanEmo",
+  "release": "https://data.mendeley.com/datasets/d9yy8w52ns/2",
+  "doi": "10.17632/d9yy8w52ns.2",
+  "author": "Maha Jarallah Althobaiti",
+  "archive": "https://data.mendeley.com/public-files/datasets/d9yy8w52ns/files/174f8091-15db-42c5-a027-120531969e8e/file_downloaded",
+  "archive_sha256": "c254db930e9522a7e2f20927a075ae17f0933d4173091cf2235c5c36ebed1c88",
+  "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10654532/",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "origin": "Manually annotated online comments on COVID-19. The corpus focuses on Saudi Arabic.",
+  "training_input": "Published YouTube and newspaper comments from the corrected official training file. Trimmed outer whitespace and excluded rows containing URL or contact patterns.",
+  "supervision": "Map happiness to joy and keep the five other matching source categories. Only the annotated emotion is positive. All other targets are unknown.",
+  "source_row_id": "One-based CSV record number, with the header at record 1.",
+  "limitations": "The source topics and dialect are narrow. The data do not establish performance on diaries or Moroccan Darija."
+}
