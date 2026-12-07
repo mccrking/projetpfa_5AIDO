@@ -225,6 +225,10 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
 
   Future<void> edit(Map<String, dynamic> entry) => openEditor(entry: entry);
 
+  void openWellbeing() => Navigator.of(context).push<void>(
+    MaterialPageRoute(builder: (_) => WellbeingView(language: c.language)),
+  );
+
   Future<void> openEditor({
     Map<String, dynamic>? entry,
     int? initialMood,
@@ -395,6 +399,8 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
                           busy: busy,
                           onWrite: (mood) => openEditor(initialMood: mood),
                           onGratitude: () => openEditor(gratitude: true),
+                          onPause: openWellbeing,
+                          onTrends: () => selectTab(1),
                           onOpen: openEntry,
                           onConflict: resolveDeletion,
                         ),
@@ -518,11 +524,7 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
         leading: const Icon(Icons.self_improvement_rounded),
         title: Text(t('wellbeingTitle')),
         trailing: const Icon(Icons.chevron_right_rounded),
-        onTap: () => Navigator.of(context).push<void>(
-          MaterialPageRoute(
-            builder: (_) => WellbeingView(language: c.language),
-          ),
-        ),
+        onTap: busy ? null : openWellbeing,
       ),
       ListTile(
         leading: const Icon(Icons.volunteer_activism_outlined),

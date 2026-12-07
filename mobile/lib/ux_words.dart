@@ -1,4 +1,17 @@
 const uxWords = <String, List<String>>{
+  'pauseShortcut': ["Faire une pause", "Take a pause", "خذ استراحة"],
+  'weekSnapshot': [
+    "Ton humeur sur 7 jours",
+    "Your mood over 7 days",
+    "مزاجك خلال ٧ أيام",
+  ],
+  'weekSnapshotAction': ["Voir les tendances", "View trends", "عرض الاتجاهات"],
+  'entryMoodPrefilled': [
+    "Humeur sélectionnée",
+    "Selected mood",
+    "المزاج المحدد",
+  ],
+  'writeNote': ["Écrire une note", "Write a note", "اكتب مذكرة"],
   'share_entry_changed': [
     'Une entrée a changé. Relis-la avant de la partager.',
     'An entry changed. Review it before sharing.',
@@ -537,7 +550,7 @@ const uxWords = <String, List<String>>{
     'إخفاء كلمة المرور',
   ],
   'todayTitle': [
-    'Comment allez-vous aujourd’hui ?',
+    'Comment tu te sens aujourd’hui ?',
     'How are you feeling today?',
     'كيف تشعر اليوم؟',
   ],

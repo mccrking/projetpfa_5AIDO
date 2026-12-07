@@ -56,6 +56,12 @@ class _EntryEditorState extends State<EntryEditor> with WidgetsBindingObserver {
     final draft = canDraft ? widget.initialDraft : null;
     hasDraft = restoredDraft = draft != null;
     restoreFields(draft);
+    if (draft != null &&
+        widget.initialMood != null &&
+        mood != widget.initialMood) {
+      mood = widget.initialMood;
+      markDraftChanged();
+    }
     if (widget.gratitude && tagList.length < 10) {
       tags.text = {...tagList, t('gratitudeTag')}.join(', ');
     }
@@ -387,12 +393,21 @@ class _EntryEditorState extends State<EntryEditor> with WidgetsBindingObserver {
                   : const SizedBox.shrink(),
               const SizedBox(height: 8),
               Surface(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      t('yourWords'),
-                      style: Theme.of(context).textTheme.titleLarge,
+                    Row(
+                      children: [
+                        const Icon(Icons.edit_note_rounded, size: 22),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            t('yourWords'),
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 8),
                     TextFormField(
@@ -411,6 +426,15 @@ class _EntryEditorState extends State<EntryEditor> with WidgetsBindingObserver {
                           value == null || value.trim().isEmpty
                           ? t('required')
                           : null,
+                      buildCounter:
+                          (
+                            context, {
+                            required currentLength,
+                            required maxLength,
+                            required isFocused,
+                          }) => currentLength < 19500
+                          ? null
+                          : Text('$currentLength / $maxLength'),
                       decoration: InputDecoration(
                         hintText: t(
                           widget.gratitude
@@ -502,9 +526,24 @@ class _EntryEditorState extends State<EntryEditor> with WidgetsBindingObserver {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      t('yourFeelings'),
-                      style: Theme.of(context).textTheme.titleLarge,
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            t('yourFeelings'),
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                        ),
+                        if (mood != null)
+                          Semantics(
+                            label: "${t('entryMoodPrefilled')} $mood/5",
+                            child: Text(
+                              '$mood / 5',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                          ),
+                      ],
                     ),
                     const SizedBox(height: 5),
                     Text(

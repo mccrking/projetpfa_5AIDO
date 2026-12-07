@@ -135,10 +135,14 @@ ThemeData journalTheme() => ThemeData(
 
 ThemeData journalDarkTheme() {
   final light = journalTheme();
-  final colors = ColorScheme.fromSeed(
-    seedColor: const Color(0xff5fa78d),
-    brightness: Brightness.dark,
-  );
+  final colors =
+      ColorScheme.fromSeed(
+        seedColor: const Color(0xff5fa78d),
+        brightness: Brightness.dark,
+      ).copyWith(
+        surface: const Color(0xff101b1b),
+        surfaceContainer: const Color(0xff182727),
+      );
   return ThemeData(
     brightness: Brightness.dark,
     colorScheme: colors,
@@ -315,7 +319,10 @@ class EmptyView extends StatelessWidget {
         Text(
           description,
           textAlign: TextAlign.center,
-          style: const TextStyle(color: muted, height: 1.6),
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            height: 1.6,
+          ),
         ),
         if (action != null) ...[const SizedBox(height: 20), action!],
       ],
@@ -342,7 +349,7 @@ class MoodPicker extends StatelessWidget {
       for (var n = 1; n <= 5; n++)
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 3),
+            padding: EdgeInsets.symmetric(horizontal: compact ? 2 : 3),
             child: Semantics(
               button: true,
               selected: value == n,
@@ -360,15 +367,15 @@ class MoodPicker extends StatelessWidget {
                   duration: MediaQuery.disableAnimationsOf(context)
                       ? Duration.zero
                       : const Duration(milliseconds: 230),
-                  padding: const EdgeInsets.symmetric(
+                  padding: EdgeInsets.symmetric(
                     horizontal: 3,
-                    vertical: 10,
+                    vertical: compact ? 7 : 10,
                   ),
                   decoration: BoxDecoration(
                     color: moodColors[n - 1].withValues(
                       alpha: compact || value == n ? 1 : .58,
                     ),
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(compact ? 14 : 18),
                     border: Border.all(
                       color: value == n
                           ? moodAccents[n - 1]
@@ -379,7 +386,7 @@ class MoodPicker extends StatelessWidget {
                   child: Column(
                     children: [
                       AnimatedScale(
-                        scale: value == n && !compact ? 1.16 : 1,
+                        scale: value == n ? (compact ? 1.10 : 1.16) : 1,
                         duration: MediaQuery.disableAnimationsOf(context)
                             ? Duration.zero
                             : const Duration(milliseconds: 240),
@@ -387,23 +394,24 @@ class MoodPicker extends StatelessWidget {
                         child: Icon(
                           moodIcons[n - 1],
                           color: moodAccents[n - 1],
-                          size: 26,
+                          size: compact ? 23 : 26,
                         ),
                       ),
-                      if (!compact) const SizedBox(height: 8),
-                      if (!compact)
-                        Text(
-                          tr(language, 'mood$n'),
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 11,
-                            height: 1.25,
-                            fontWeight: value == n
-                                ? FontWeight.w700
-                                : FontWeight.w400,
-                            color: ink,
-                          ),
+                      SizedBox(height: compact ? 2 : 8),
+                      Text(
+                        compact
+                            ? MaterialLocalizations.of(context).formatDecimal(n)
+                            : tr(language, 'mood$n'),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 11,
+                          height: 1.25,
+                          fontWeight: compact || value == n
+                              ? FontWeight.w700
+                              : FontWeight.w400,
+                          color: ink,
                         ),
+                      ),
                     ],
                   ),
                 ),
@@ -424,7 +432,7 @@ class JournalHero extends StatelessWidget {
   final String date;
   final String title;
   final Widget action;
-  final Widget shortcut;
+  final Widget picker;
   final int? mood;
 
   const JournalHero({
@@ -432,7 +440,7 @@ class JournalHero extends StatelessWidget {
     required this.date,
     required this.title,
     required this.action,
-    required this.shortcut,
+    required this.picker,
     this.mood,
   });
 
@@ -451,8 +459,12 @@ class JournalHero extends StatelessWidget {
                 begin: AlignmentDirectional.topStart,
                 end: AlignmentDirectional.bottomEnd,
                 colors: mood == null
-                    ? const [Color(0xff123c35), Color(0xff32688d)]
-                    : moodGradients[mood! - 1],
+                    ? const [
+                        Color(0xff102c28),
+                        Color(0xff1b5149),
+                        Color(0xff30476d),
+                      ]
+                    : [const Color(0xff102825), ...moodGradients[mood! - 1]],
               ),
             ),
             child: TweenAnimationBuilder<double>(
@@ -468,7 +480,7 @@ class JournalHero extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(24, 23, 24, 26),
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 19),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -480,19 +492,22 @@ class JournalHero extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: 13),
+              const SizedBox(height: 9),
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 345),
                 child: Text(
                   title,
-                  style: Theme.of(context).textTheme.headlineLarge
-                      ?.copyWith(color: Colors.white),
+                  style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                    color: Colors.white,
+                    fontSize: 34,
+                    height: 1.10,
+                  ),
                 ),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 18),
+              picker,
+              const SizedBox(height: 12),
               action,
-              const SizedBox(height: 20),
-              shortcut,
             ],
           ),
         ),
@@ -512,7 +527,19 @@ class _JournalLines extends CustomPainter {
     final end = direction == TextDirection.rtl ? .05 : .95;
     final center = Offset(
       size.width * end,
-      size.height * (.36 + .10 * progress),
+      size.height * (.27 + .07 * progress),
+    );
+    final glow = Rect.fromCircle(center: center, radius: 148);
+    canvas.drawCircle(
+      center,
+      148,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            const Color(0xffb4d4ff).withValues(alpha: .19 * progress),
+            Colors.transparent,
+          ],
+        ).createShader(glow),
     );
     for (var i = 0; i < 11; i++) {
       final radius = (22.0 + i * 10) * (.62 + .38 * progress);

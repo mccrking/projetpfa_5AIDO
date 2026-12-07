@@ -7,8 +7,10 @@ import 'words.dart';
 class JournalView extends StatefulWidget {
   final JournalController controller;
   final bool busy;
-  final ValueChanged<int?> onWrite;
+  final Future<void> Function(int?) onWrite;
   final VoidCallback onGratitude;
+  final VoidCallback onPause;
+  final VoidCallback onTrends;
   final ValueChanged<Map<String, dynamic>> onOpen;
   final ValueChanged<Map<String, dynamic>> onConflict;
 
@@ -18,6 +20,8 @@ class JournalView extends StatefulWidget {
     required this.busy,
     required this.onWrite,
     required this.onGratitude,
+    required this.onPause,
+    required this.onTrends,
     required this.onOpen,
     required this.onConflict,
   });
@@ -29,6 +33,26 @@ class JournalView extends StatefulWidget {
 class _JournalViewState extends State<JournalView> {
   String filter = '';
   int days = 0;
+  int? selectedMood;
+  bool opening = false;
+
+  Future<void> startWriting(int? mood) async {
+    if (opening || widget.busy) return;
+    setState(() {
+      opening = true;
+      selectedMood = mood;
+    });
+    try {
+      await widget.onWrite(mood);
+    } finally {
+      if (mounted) {
+        setState(() {
+          opening = false;
+          selectedMood = null;
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,18 +62,24 @@ class _JournalViewState extends State<JournalView> {
     final now = DateTime.now();
     final todayKey = dateKey(now);
     final firstDay = dateKey(DateTime(now.year, now.month, now.day - days + 1));
-    final todayRatings = <int>[];
+    final week = List.generate(
+      7,
+      (index) => dateKey(DateTime(now.year, now.month, now.day - 6 + index)),
+    );
+    final ratings = {for (final day in week) day: <int>[]};
     for (final entry in c.entries) {
       final data = entry['data'] as Map?;
-      if (entry['deleted'] != 1 &&
-          data?['journal_date'] == todayKey &&
-          data?['self_rating'] is int) {
-        todayRatings.add(data!['self_rating'] as int);
+      if (entry['deleted'] == 1 || data == null) continue;
+      if (data['self_rating'] case final int rating
+          when rating >= 1 && rating <= 5) {
+        ratings[data['journal_date']]?.add(rating);
       }
     }
-    final mood = todayRatings.isEmpty
-        ? null
-        : (todayRatings.reduce((a, b) => a + b) / todayRatings.length).round();
+    double? average(List<int> values) =>
+        values.isEmpty ? null : values.reduce((a, b) => a + b) / values.length;
+    final mood = selectedMood ?? average(ratings[todayKey]!)?.round();
+    final weeklyMean = average(ratings.values.expand((day) => day).toList());
+    final disabled = widget.busy || opening;
     final rows = c.entries.where((entry) {
       final data = entry['data'] as Map?;
       final date = data?['journal_date'] as String?;
@@ -68,7 +98,7 @@ class _JournalViewState extends State<JournalView> {
     }).toList();
     final today = MaterialLocalizations.of(context).formatFullDate(now);
     return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       itemCount: rows.length + (rows.isEmpty ? 2 : 1),
       itemBuilder: (context, index) {
         if (index == 0) {
@@ -79,47 +109,100 @@ class _JournalViewState extends State<JournalView> {
                 date: today,
                 title: t('todayTitle'),
                 mood: mood,
-                action: FilledButton.icon(
-                  key: const ValueKey('write-entry'),
-                  onPressed: widget.busy ? null : () => widget.onWrite(null),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: mood == null
-                        ? const Color(0xffd7f4ce)
-                        : moodColors[mood - 1],
-                    foregroundColor: ink,
+                action: SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    key: const ValueKey('write-entry'),
+                    onPressed: disabled ? null : () => startWriting(null),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: mood == null
+                          ? const Color(0xffd7f4ce)
+                          : moodColors[mood - 1],
+                      foregroundColor: ink,
+                    ),
+                    icon: const Icon(Icons.edit_outlined),
+                    label: Text(t('writeNote')),
                   ),
-                  icon: const Icon(Icons.edit_outlined),
-                  label: Text(t('new')),
                 ),
-                shortcut: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      t('startWithMood'),
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 9),
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 350),
-                      child: MoodPicker(
-                        language: c.language,
-                        value: null,
-                        compact: true,
-                        onChanged: widget.busy ? null : widget.onWrite,
-                      ),
-                    ),
-                  ],
+                picker: MoodPicker(
+                  language: c.language,
+                  value: selectedMood,
+                  compact: true,
+                  onChanged: disabled ? null : startWriting,
                 ),
               ),
-              const SizedBox(height: 12),
-              OutlinedButton.icon(
-                onPressed: widget.busy ? null : widget.onGratitude,
-                icon: const Icon(Icons.favorite_border_rounded),
-                label: Text(t('gratitudeTitle')),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  ActionChip(
+                    key: const ValueKey('journal-pause'),
+                    avatar: const Icon(
+                      Icons.self_improvement_rounded,
+                      size: 20,
+                    ),
+                    label: Text(t('pauseShortcut')),
+                    onPressed: disabled ? null : widget.onPause,
+                  ),
+                  ActionChip(
+                    avatar: const Icon(Icons.favorite_border_rounded, size: 17),
+                    label: Text(t('gratitudeTitle')),
+                    onPressed: disabled ? null : widget.onGratitude,
+                  ),
+                ],
               ),
+              if (weeklyMean != null) ...[
+                const SizedBox(height: 10),
+                Surface(
+                  padding: EdgeInsets.zero,
+                  child: InkWell(
+                    key: const ValueKey('journal-week'),
+                    onTap: disabled ? null : widget.onTrends,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  t('weekSnapshot'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleMedium,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Text('${weeklyMean.toStringAsFixed(1)} / 5'),
+                              const SizedBox(width: 4),
+                              Icon(
+                                Icons.chevron_right_rounded,
+                                semanticLabel: t('weekSnapshotAction'),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 11),
+                          Row(
+                            children: [
+                              for (final day in week)
+                                Expanded(
+                                  child: _MoodDay(
+                                    day: day,
+                                    mood: average(ratings[day]!)?.round(),
+                                    language: c.language,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 20),
               SectionTitle(t('journal')),
               TextField(
@@ -176,6 +259,46 @@ class _JournalViewState extends State<JournalView> {
           ),
         );
       },
+    );
+  }
+}
+
+class _MoodDay extends StatelessWidget {
+  final String day, language;
+  final int? mood;
+  const _MoodDay({
+    required this.day,
+    required this.mood,
+    required this.language,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final local = MaterialLocalizations.of(context);
+    final label = mood == null
+        ? tr(language, 'none')
+        : '${tr(language, 'mood$mood')} · $mood/5';
+    return Tooltip(
+      message: '${shortDate(context, day)} · $label',
+      child: Column(
+        children: [
+          Container(
+            height: 7,
+            margin: const EdgeInsets.symmetric(horizontal: 3),
+            decoration: BoxDecoration(
+              color: mood == null
+                  ? Theme.of(context).colorScheme.surfaceContainerHighest
+                  : moodAccents[mood! - 1],
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            local.formatDecimal(DateTime.parse(day).day),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ],
+      ),
     );
   }
 }

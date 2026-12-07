@@ -6,6 +6,7 @@ import 'package:ressenti/main.dart';
 import 'package:ressenti/editor.dart';
 import 'package:ressenti/entry_detail.dart';
 import 'package:ressenti/store.dart';
+import 'package:ressenti/wellbeing_view.dart';
 
 import 'store_test.dart' show data, testStore;
 
@@ -276,6 +277,44 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('previous-week')));
       await tester.pumpAndSettle();
       expect(find.text('2.0 / 5'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Journal opens exercises and the weekly trend on a narrow Arabic screen',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 720);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      final controller = ReviewController(store)
+        ..language = 'ar'
+        ..darkMode = true
+        ..user = {'id': 'alice'}
+        ..entries = [
+          {
+            'id': 'today',
+            'data': {
+              ...data('كتبت عن يومي.'),
+              'journal_date': DateTime.now().toIso8601String().substring(0, 10),
+            },
+          },
+        ];
+      await tester.pumpWidget(RessentiApp(controller: controller));
+      await tester.pumpAndSettle();
+      final pause = find.byKey(const ValueKey('journal-pause'));
+      expect(Directionality.of(tester.element(pause)), TextDirection.rtl);
+      await tester.tap(pause);
+      await tester.pumpAndSettle();
+      expect(find.byType(WellbeingView), findsOneWidget);
+      Navigator.of(tester.element(find.byType(WellbeingView))).pop();
+      await tester.pumpAndSettle();
+      final week = find.byKey(const ValueKey('journal-week'));
+      await tester.ensureVisible(week);
+      await tester.tap(week);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('previous-week')), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
