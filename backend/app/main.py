@@ -9,7 +9,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from sqlalchemy import select, delete
+from sqlalchemy import select, delete, text
 from sqlalchemy.exc import IntegrityError
 from .config import Settings
 from .database import Base, User, SessionToken, Entry, JournalShare, make_database, utcnow, aware
@@ -48,7 +48,11 @@ def create_app(settings=None, ai_service=None):
 
     @asynccontextmanager
     async def lifespan(app):
-        Base.metadata.create_all(engine)
+        with engine.begin() as connection:
+            if connection.dialect.name == "postgresql":
+                # Serialize schema creation when several functions start together.
+                connection.execute(text("SELECT pg_advisory_xact_lock(824183635)"))
+            Base.metadata.create_all(connection)
         app.state.ai = ai_service or AIService(settings)
         yield
         engine.dispose()

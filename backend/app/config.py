@@ -1,3 +1,5 @@
+from typing import Literal
+
 from cryptography.fernet import Fernet
 from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -11,6 +13,7 @@ class Settings(BaseSettings):
     data_key: SecretStr
     session_hours: int = 12
     enable_ai: bool = False
+    ai_runtime: Literal["full", "lightweight"] = "full"
     ai_module_root: str | None = None
     ai_device: str = "cpu"
     cors_origins: list[str] = ["http://localhost:8080", "http://127.0.0.1:8080"]
