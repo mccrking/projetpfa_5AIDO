@@ -2,8 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:local_auth/local_auth.dart';
+import 'package:uuid/uuid.dart';
 
 import 'api.dart';
+import 'personalized_emotions.dart';
 import 'store.dart';
 
 class JournalController extends ChangeNotifier {
@@ -15,12 +17,14 @@ class JournalController extends ChangeNotifier {
   String language = 'fr';
   bool darkMode = false;
   bool deviceLock = false;
+  String? _personalizationGeneration;
   final localAuth = LocalAuthentication();
   bool busy = false;
   JournalController(this.store, this.api, this.vault);
   String get owner => user!['id'] as String;
   bool get analysis => user?['analysis_enabled'] == true;
   bool get backup => user?['sync_enabled'] == true;
+  bool get personalization => _personalizationGeneration != null;
   int get pendingCount =>
       entries.where((entry) => entry['pending'] == 1).length;
   Future<void> restore() async {
@@ -33,6 +37,7 @@ class JournalController extends ChangeNotifier {
       user = Map<String, dynamic>.from(session['user']);
       api.token = session['token'];
       await store.key(owner);
+      _personalizationGeneration = await vault.read(_personalizationKey(owner));
       await reload();
     }
   }
@@ -68,6 +73,7 @@ class JournalController extends ChangeNotifier {
     api.token = result['access_token'];
     language = user!['language'];
     await store.key(owner);
+    _personalizationGeneration = await vault.read(_personalizationKey(owner));
     await persist();
     await reload();
   }
@@ -96,6 +102,48 @@ class JournalController extends ChangeNotifier {
   Future<void> reload() async {
     entries = await store.entries(owner);
     notifyListeners();
+  }
+
+  static String _personalizationKey(String owner) =>
+      'personalization_generation_$owner';
+
+  Future<void> setPersonalization(bool value) async {
+    final account = owner;
+    final key = _personalizationKey(account);
+    final generation = value ? const Uuid().v4() : null;
+    if (generation == null) {
+      await vault.remove(key);
+    } else {
+      await vault.write(key, generation);
+    }
+    if (user?['id'] != account) return;
+    _personalizationGeneration = generation;
+    notifyListeners();
+  }
+
+  Future<void> recordAnalysisFeedback(
+    String entryId,
+    Map<String, dynamic>? feedback,
+  ) async {
+    final generation = _personalizationGeneration;
+    await store.setAnalysisFeedback(
+      owner,
+      entryId,
+      feedback == null
+          ? null
+          : {
+              ...feedback,
+              'personalization_generation': ?generation,
+            },
+    );
+    await reload();
+  }
+
+  ({String feeling, int examples})? personalFeeling(Map entry) {
+    final generation = _personalizationGeneration;
+    return generation == null
+        ? null
+        : suggestPersonalFeeling(entry, entries, generation);
   }
 
   Future<void> consent({required bool analysis, required bool sync}) async {
@@ -173,16 +221,20 @@ class JournalController extends ChangeNotifier {
     await vault.remove('session');
     api.token = null;
     user = null;
+    _personalizationGeneration = null;
     entries = [];
     notifyListeners();
   }
 
   Future<void> erase(String password) async {
+    final account = owner;
     await api.request('DELETE', '/me', {'password': password});
-    await store.erase(owner);
+    await store.erase(account);
+    await vault.remove(_personalizationKey(account));
     await vault.remove('session');
     api.token = null;
     user = null;
+    _personalizationGeneration = null;
     entries = [];
     notifyListeners();
   }

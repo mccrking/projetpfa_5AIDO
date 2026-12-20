@@ -88,6 +88,9 @@ class _EntryDetailState extends State<EntryDetail> {
       final analysis = entry?['analysis'] as Map?;
       final feedback = entry?['analysis_feedback'] as Map?;
       final conflict = entry?['conflict'] == 1;
+      final personal = entry == null || conflict
+          ? null
+          : c.personalFeeling(entry);
       return Scaffold(
         appBar: AppBar(
           title: Text(t('journal')),
@@ -297,6 +300,35 @@ class _EntryDetailState extends State<EntryDetail> {
                                 ],
                               ),
                             if (analysis != null) ...[
+                              if (personal != null) ...[
+                                const SizedBox(height: 16),
+                                Text(
+                                  t('personalSuggestion')
+                                      .replaceAll(
+                                        '{feeling}',
+                                        t(personal.feeling),
+                                      )
+                                      .replaceAll(
+                                        '{count}',
+                                        '${personal.examples}',
+                                      ),
+                                  key: const ValueKey('personal-suggestion'),
+                                ),
+                                TextButton(
+                                  onPressed: working
+                                      ? null
+                                      : () => act(
+                                          () => c.recordAnalysisFeedback(
+                                            widget.entryId,
+                                            {
+                                              'kind': 'correction',
+                                              'emotions': [personal.feeling],
+                                            },
+                                          ),
+                                        ),
+                                  child: Text(t('personalConfirm')),
+                                ),
+                              ],
                               const SizedBox(height: 16),
                               AnalysisFeedback(
                                 language: c.language,
@@ -304,14 +336,12 @@ class _EntryDetailState extends State<EntryDetail> {
                                 canAgree: (analysis['emotions'] as List? ?? [])
                                     .isNotEmpty,
                                 feedback: feedback,
-                                onChanged: (value) => act(() async {
-                                  await c.store.setAnalysisFeedback(
-                                    c.owner,
+                                onChanged: (value) => act(
+                                  () => c.recordAnalysisFeedback(
                                     widget.entryId,
                                     value,
-                                  );
-                                  await c.reload();
-                                }),
+                                  ),
+                                ),
                               ),
                             ],
                             const SizedBox(height: 12),
