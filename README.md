@@ -118,17 +118,32 @@ Lier ce répertoire au projet Vercel de l’équipe. Configurer `PFA_DATABASE_UR
 
 ## Historique Git de la remise
 
-Le diagramme montre les fusions qui réunissent les trois contributions dans `main`. Chaque identifiant correspond à un commit de l’historique du dépôt.
+La branche `main` contient la version commune de Ressenti. Chaque membre a travaillé sur sa branche. La figure suit les étapes de la remise de haut en bas. Une **fusion** ajoute les changements d'une branche à la version commune. Les sept caractères à côté de chaque étape permettent de retrouver la version dans GitHub.
 
 ```mermaid
-flowchart LR
-    base["main • fbe8aa1"] --> m1["Fusion IA • 709c95f"] --> m2["Fusion API • 9268e4e"] --> m3["Fusion mobile • 2da0aee"]
-    ia["mehdi/ia • 805b623"] --> m1
-    api["ayman/backend • 23ec5e7"] --> m2
-    mobile["ismail/mobile • 724aaad"] --> m3
+flowchart TD
+    before["main avant la remise · 3d657e3"] --> base["0. Réunir le socle testé dans main · fbe8aa1"]
+    tested["Assemblée et testée · 5b80544"] --> base
+    base --> iaMerge["1. Intégrer le runtime IA · 709c95f"]
+    ia["Mehdi · mehdi/ia · 805b623<br/>Déplacer une dépendance utilisée pour l'entraînement"] --> iaMerge
+    iaMerge --> apiMerge["2. Intégrer l'API en ligne · 9268e4e"]
+    api["Ayman · ayman/backend · 23ec5e7<br/>Préparer le déploiement Vercel et la connexion à Neon"] --> apiMerge
+    apiMerge --> mobileMerge["3. Intégrer la personnalisation Android · 2da0aee"]
+    mobile["Ismail · ismail/mobile · 724aaad<br/>Adapter les suggestions selon les retours locaux"] --> mobileMerge
+    mobileMerge --> delivery["Remise documentée sur main · 85b5091"]
 ```
 
-Pour vérifier les parents de ces fusions, exécuter `git log --first-parent --format="%h %p %s" main`.
+| Branche de travail | Version précédente | Dernière modification intégrée | Fusion dans `main` |
+| --- | --- | --- | --- |
+| [Mehdi – IA](https://github.com/mccrking/projetpfa_5AIDO/tree/mehdi/ia) | `1fa6737` | [`805b623`](https://github.com/mccrking/projetpfa_5AIDO/commit/805b623) | [`709c95f`](https://github.com/mccrking/projetpfa_5AIDO/commit/709c95f) |
+| [Ayman – Backend](https://github.com/mccrking/projetpfa_5AIDO/tree/ayman/backend) | `bca0013` | [`23ec5e7`](https://github.com/mccrking/projetpfa_5AIDO/commit/23ec5e7) | [`9268e4e`](https://github.com/mccrking/projetpfa_5AIDO/commit/9268e4e) |
+| [Ismail – Android](https://github.com/mccrking/projetpfa_5AIDO/tree/ismail/mobile) | `d5a0d1f` | [`724aaad`](https://github.com/mccrking/projetpfa_5AIDO/commit/724aaad) | [`2da0aee`](https://github.com/mccrking/projetpfa_5AIDO/commit/2da0aee) |
+
+Par exemple, `9268e4e` réunit `709c95f` (la version commune qui contient déjà l'IA) et `23ec5e7` (la mise à jour de l'API). La commande ci-dessous affiche ces deux parents, puis le titre de la fusion.
+
+```text
+git show -s --format="%h %p %s" 9268e4e
+```
 
 ## Tests
 
