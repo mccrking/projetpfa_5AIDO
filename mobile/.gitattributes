@@ -1,0 +1,2 @@
+# Mobile manifests are source files; corpus/model JSON fingerprints stay untouched.
+*.json text eol=lf

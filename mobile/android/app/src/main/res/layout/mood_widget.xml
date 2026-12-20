@@ -1,0 +1,10 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/log_mood"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:padding="8dp"
+    android:text="@string/log_mood_widget"
+    android:textColor="#183D33"
+    android:textStyle="bold"
+    android:background="@drawable/mood_widget_background" />
