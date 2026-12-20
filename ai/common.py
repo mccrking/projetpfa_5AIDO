@@ -1,7 +1,6 @@
 from pathlib import Path
 import json,hashlib,time,platform
 import numpy as np
-import pandas as pd
 from sklearn.metrics import average_precision_score,roc_auc_score
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -10,6 +9,7 @@ LABELS=['joy','sadness','anger','fear','surprise','disgust']
 SEED=20261119
 
 def read_split(split,include_french_weak=False,release=None):
+    import pandas as pd
     base=Path(release) if release is not None else RELEASE
     df=pd.read_parquet(base/(split+'.parquet'))
     df['training_weight']=1.
