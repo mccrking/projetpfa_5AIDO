@@ -91,9 +91,44 @@ flutter build apk --debug
 
 `10.0.2.2` désigne le PC hôte depuis l'émulateur Android. Pour l'API IA lancée sur le port 8001, remplacer le port dans l'URL. Sur téléphone USB, utiliser `adb reverse tcp:8001 tcp:8001` et compiler avec `API_BASE_URL=http://127.0.0.1:8001`.
 
-HTTP est limité aux adresses locales en mode debug. Les versions release exigent HTTPS. La signature debug sert aux essais ; configurer une signature de distribution avant publication. Les dépendances Dart résolues sont conservées dans `mobile/pubspec.lock`.
+HTTP est limité aux adresses locales en mode debug. Les versions release exigent HTTPS. L’APK de soutenance utilise la signature debug. Les dépendances Dart résolues sont conservées dans `mobile/pubspec.lock`.
 
 Une première connexion au compte demande le réseau. Les entrées restent ensuite accessibles hors connexion. Une analyse unitaire ne nécessite pas de sauvegarde serveur ; les bilans et consultations de l'historique nécessitent la synchronisation et le consentement à l'analyse.
+
+## Version en ligne pour la soutenance
+
+L’API FastAPI sur Vercel utilise PostgreSQL hébergé chez Neon. Le modèle d’émotions en ligne est le TF-IDF V2. Le bilan extrait les thèmes et les passages du journal et l’assistant sélectionne ses outils par règles.
+
+Depuis `mobile/`, compiler l’APK Android qui utilise cette API HTTPS :
+
+```powershell
+flutter pub get
+flutter build apk --debug --build-name=1.0.1 --build-number=2 --dart-define=API_BASE_URL=https://ressenti-api.vercel.app
+```
+
+Dans **Réglages**, l’option **Personnaliser les suggestions** permet d’utiliser les futurs retours sur les analyses. Trois notes distinctes du même thème et de la même langue avec des retours cohérents permettent de proposer un ressenti. Les retours restent sur l’appareil et la personnalisation peut être réinitialisée depuis les réglages.
+
+Pour reconstruire le paquet serveur depuis la racine du dépôt, récupérer les poids V2 auprès de l’équipe et indiquer leur chemin. La commande vérifie leur empreinte avant de copier les fichiers nécessaires.
+
+```powershell
+python -m backend.prepare_vercel tmp/vercel-build --weights CHEMIN_DU_MODELE_V2
+```
+
+Lier ce répertoire au projet Vercel de l’équipe. Configurer `PFA_DATABASE_URL` avec l’URL Neon et le pilote `postgresql+psycopg`, conserver la valeur existante de `PFA_DATA_KEY`, et définir `PFA_ENABLE_AI=true`. Ces valeurs sont stockées dans Vercel. Depuis le répertoire préparé, `vercel deploy --prod` déploie l’API. [Vérifier l’état du serveur](https://ressenti-api.vercel.app/health).
+
+## Historique Git de la remise
+
+Le diagramme montre les fusions qui réunissent les trois contributions dans `main`. Chaque identifiant correspond à un commit de l’historique du dépôt.
+
+```mermaid
+flowchart LR
+    base["main • fbe8aa1"] --> m1["Fusion IA • 709c95f"] --> m2["Fusion API • 9268e4e"] --> m3["Fusion mobile • 2da0aee"]
+    ia["mehdi/ia • 805b623"] --> m1
+    api["ayman/backend • 23ec5e7"] --> m2
+    mobile["ismail/mobile • 724aaad"] --> m3
+```
+
+Pour vérifier les parents de ces fusions, exécuter `git log --first-parent --format="%h %p %s" main`.
 
 ## Tests
 
