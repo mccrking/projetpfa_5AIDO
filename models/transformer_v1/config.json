@@ -1,0 +1,33 @@
+{
+  "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "seed": 20261119,
+  "max_length": 128,
+  "epochs_planned": 2,
+  "batch_size": 64,
+  "gradient_accumulation": 1,
+  "word_embedding_matrix_frozen": true,
+  "trainable_parameters": 21641862,
+  "learning_rate": 2e-05,
+  "train_rows": 74727,
+  "french_weak_enabled": true,
+  "weak_weight": 0.25,
+  "english_weak_enabled": false,
+  "loss": "masked BCE, per-record observed-label mean, sqrt negative/positive class weights clipped .5..8, language/weak row weights",
+  "selection": "minimum validation masked BCE; thresholds on validation only; test after checkpoint frozen",
+  "dominant_training": "Only annotated positives, other labels masked; no implicit negatives or invented clinical labels",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "dataset_identity": {
+    "train": "4f4846a5abd6b1febdde2e00d686935f71ade5856b919fc7978a50c2fa5cd264",
+    "validation": "384efb0ca149168eb1f73c2d10aff858cacdeea4e106e0180fa01759f4420953",
+    "test": "65db624881ebcdb8d0be318a4f3bb01d9d0189923c4f15f6b2987a18b49c378a",
+    "french_augmentation": "0329cd9b0a334fbb70c5b7991454c853d04e85c1f6a1907864fc428b7b67d66e"
+  },
+  "dependencies": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.12.0",
+    "safetensors": "0.8.0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6"
+  }
+}

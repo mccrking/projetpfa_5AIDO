@@ -1,0 +1,36 @@
+{
+  "selected_by_language": {
+    "fr": "transformer_v2",
+    "en": "transformer",
+    "ar": "transformer",
+    "ary": "transformer"
+  },
+  "basis_by_language": {
+    "fr": "Frozen validation choice retained; no fresh-test model selection",
+    "en": "Frozen validation choice retained; no fresh-test model selection",
+    "ar": "Incumbent v1 retained after known legacy-test regression; post-evaluation operational fallback, not a fresh independent result",
+    "ary": "Incumbent v1 retained after known legacy-test regression; post-evaluation operational fallback, not a fresh independent result"
+  },
+  "frozen_study_selection": "models/v2_selection.json",
+  "study_selection_unchanged": true,
+  "post_evaluation_operational_changes": {
+    "ar": {
+      "validation_choice": "transformer_v2",
+      "runtime_choice": "transformer",
+      "incumbent_legacy_macro_f1": 0.5920479781419394,
+      "candidate_legacy_macro_f1": 0.550145685078662
+    },
+    "ary": {
+      "validation_choice": "baseline_v2",
+      "runtime_choice": "transformer",
+      "incumbent_legacy_macro_f1": 0.3843380422471417,
+      "candidate_legacy_macro_f1": 0.3591078720419881
+    }
+  },
+  "method": "Conservative operational guard: keep incumbent where the chosen challenger scores lower on the already-known legacy regression cases. This guard is post hoc and is not described as preregistered.",
+  "fresh_french_model_choice_unchanged": true,
+  "limits": [
+    "Legacy-based operational decisions cannot be claimed as independent validation on those legacy cases.",
+    "The frozen fresh French evaluation remains the measurement of the originally selected French model."
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.5293532986035372,
+    "validation_mean_language_task_loss": 0.44636813799540204,
+    "validation_loss_by_language": {
+      "fr": 0.3598673939704895,
+      "en": 0.45577919483184814,
+      "ar": 0.5234578251838684
+    },
+    "seconds": 416.4043584999963
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.3879568335263336,
+    "validation_mean_language_task_loss": 0.43756939967473346,
+    "validation_loss_by_language": {
+      "fr": 0.3271290063858032,
+      "en": 0.4236733317375183,
+      "ar": 0.5619058609008789
+    },
+    "seconds": 433.6170232000004
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.3376225078914394,
+    "validation_mean_language_task_loss": 0.47763870159784955,
+    "validation_loss_by_language": {
+      "fr": 0.3452796936035156,
+      "en": 0.4280376434326172,
+      "ar": 0.6595987677574158
+    },
+    "seconds": 413.976536999995
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.30824003490480656,
+    "validation_mean_language_task_loss": 0.4612276554107666,
+    "validation_loss_by_language": {
+      "fr": 0.32615527510643005,
+      "en": 0.41259631514549255,
+      "ar": 0.6449313759803772
+    },
+    "seconds": 434.3732591999942
+  }
+]

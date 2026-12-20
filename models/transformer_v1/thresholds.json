@@ -1,0 +1,56 @@
+{
+  "labels": [
+    "joy",
+    "sadness",
+    "anger",
+    "fear",
+    "surprise",
+    "disgust"
+  ],
+  "thresholds": [
+    0.44999998807907104,
+    0.4749999940395355,
+    0.5,
+    0.6000000238418579,
+    0.42500001192092896,
+    0.4749999940395355
+  ],
+  "validation_tuning": {
+    "joy": {
+      "threshold": 0.4500000000000001,
+      "validation_f1": 0.8058045241143833,
+      "positives": 2335,
+      "negatives": 3652
+    },
+    "sadness": {
+      "threshold": 0.47500000000000014,
+      "validation_f1": 0.540406544372831,
+      "positives": 973,
+      "negatives": 7690
+    },
+    "anger": {
+      "threshold": 0.5000000000000002,
+      "validation_f1": 0.5667789001122334,
+      "positives": 889,
+      "negatives": 5098
+    },
+    "fear": {
+      "threshold": 0.6000000000000002,
+      "validation_f1": 0.5609284332688588,
+      "positives": 230,
+      "negatives": 5757
+    },
+    "surprise": {
+      "threshold": 0.4250000000000001,
+      "validation_f1": 0.5583224115334207,
+      "positives": 692,
+      "negatives": 5295
+    },
+    "disgust": {
+      "threshold": 0.47500000000000014,
+      "validation_f1": 0.4781144781144781,
+      "positives": 155,
+      "negatives": 5717
+    }
+  }
+}

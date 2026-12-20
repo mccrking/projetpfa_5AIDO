@@ -1,0 +1,59 @@
+{
+  "GoEmotions": {
+    "dataset": "https://huggingface.co/datasets/google-research-datasets/go_emotions",
+    "mapping": "https://github.com/google-research/google-research/blob/master/goemotions/data/ekman_mapping.json",
+    "annotation": "human readers; author-published Ekman grouping",
+    "terms": "Apache-2.0 as declared; retain upstream notices"
+  },
+  "BRIGHTER": {
+    "dataset": "https://huggingface.co/datasets/brighter-dataset/BRIGHTER-emotion-categories",
+    "annotation": "human readers; null labels remain missing",
+    "terms": "CC-BY-4.0 as declared",
+    "scope": "ary is separate from ar; arq mixed literature excluded"
+  },
+  "French Emotional Narratives": {
+    "dataset": "https://huggingface.co/datasets/gustavecortal/FrenchEmotionalNarratives",
+    "annotation": "writer self-report, dominant four-class emotion",
+    "terms": "CC-BY-NC-4.0"
+  },
+  "GREMO-LING": {
+    "dataset": "https://git.unistra.fr/salome.klein/lrec_2026",
+    "paper": "https://aclanthology.org/2026.lrec-1.660/",
+    "annotation": "human-annotated clinical transcripts",
+    "terms": "CC-BY-NC-4.0 inside the DATA archive; code license is different",
+    "scope": "Entire source held out in test; broad disgust/lassitude stays unmapped"
+  },
+  "Universal Joy": {
+    "dataset": "https://github.com/sotlampr/universal-joy",
+    "paper": "https://aclanthology.org/2021.wassa-1.7/",
+    "annotation": "human author feeling tags mapped into five emotions by source authors",
+    "terms": "CC-BY-4.0 for data, separate from software license"
+  },
+  "SenWave": {
+    "dataset": "https://github.com/gitdevqiang/SenWave",
+    "annotation": "human multilabel annotation, original 10-category schema",
+    "terms": "Noncommercial research restriction in README alongside Apache-2.0 declaration",
+    "scope": "Only native Arabic and English texts. Translated French excluded."
+  },
+  "SemEval2018 Arabic": {
+    "original_author": "https://saifmohammad.com/WebPages/SentimentEmotionLabeledData.html",
+    "paper": "https://aclanthology.org/S18-1001/",
+    "mirror": "https://github.com/FreedomIntelligence/Arabic-eval/tree/393bfd8b116757827adc471b99202a5142d8e780/ALUE_main/SEC",
+    "annotation": "Human 11-category labels; six compatible named labels selected",
+    "terms": "Research use and citation; DO NOT REDISTRIBUTE THE TEXTS",
+    "scope": "Original archive returned HTTP 406. Train/dev from pinned research mirror; expected sizes and schema checked. Byte identity to inaccessible official archive not certified. Project test derives from official dev."
+  },
+  "CARER": {
+    "dataset": "https://github.com/dair-ai/emotion_dataset",
+    "annotation": "Weak distant hashtag labels on real tweets",
+    "terms": "Educational and research use",
+    "scope": "Training augmentation only; no inferred negatives for other categories"
+  },
+  "French movie reviews automatic": {
+    "dataset": "https://huggingface.co/datasets/romainm4/french-emotion-movie-reviews",
+    "revision": "4709e80d6724ec671a1df427710d06fd9ede3885",
+    "annotation": "LLM labels on real native Allocine reviews; NOT human gold",
+    "terms": "CC-BY-4.0 claimed by publisher; retain underlying Allocine terms",
+    "scope": "Optional train-only augmentation. Generated explanations and model confidence are not features or evaluation evidence."
+  }
+}

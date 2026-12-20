@@ -1,0 +1,7 @@
+# Raw and prepared data retain their upstream terms; some prohibit redistribution.
+raw/
+processed/
+release/v1/*.parquet
+release/v2/*.parquet
+readiness/annotation_*.jsonl
+__pycache__/

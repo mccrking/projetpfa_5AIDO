@@ -1,0 +1,11 @@
+{
+  "epoch": 1,
+  "train_loss": 0.49130234205511675,
+  "validation_mean_language_task_loss": 0.43553148706754047,
+  "validation_loss_by_language": {
+    "fr": 0.34701716899871826,
+    "en": 0.44399288296699524,
+    "ar": 0.515584409236908
+  },
+  "seconds": 556.1342530000002
+}

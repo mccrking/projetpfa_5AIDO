@@ -1,0 +1,25 @@
+{
+  "status": "V2_TRAINED_FROZEN_EVALUATED",
+  "date": "2026-11-19",
+  "fresh_test_rows": 5504,
+  "legacy_test_rows": 18811,
+  "selection_file_sha256": "9d651cdb873381120b5a9f4644a14df065947d4ceed4d4ce4b2015307cc7a6aa",
+  "selected_by_validation": {
+    "fr": "transformer_v2",
+    "en": "transformer",
+    "ar": "transformer_v2",
+    "ary": "baseline_v2"
+  },
+  "fresh_french_macro_f1": {
+    "baseline": 0.06474756606114959,
+    "transformer": 0.057690821083219594,
+    "baseline_v2": 0.3143810751930658,
+    "transformer_v2": 0.3676629301816376
+  },
+  "limits": [
+    "Rare French disgust remains provisional.",
+    "Children-oriented written texts differ from personal diaries.",
+    "Legacy test is regression, not newly blind.",
+    "No clinical or field-effectiveness guarantee."
+  ]
+}

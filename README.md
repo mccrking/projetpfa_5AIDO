@@ -117,6 +117,64 @@ Le dernier test requiert l'API locale et crée un compte temporaire qu'il suppri
 
 Les scripts de `data/` préparent les partitions locales. Conserver les fichiers `SOURCES*.json`, les manifestes et les correspondances de labels avec les corpus. Une annotation inconnue vaut `-1` et doit être masquée dans la perte et les métriques ; elle ne représente pas un exemple négatif. Les restrictions de chaque source s'appliquent aux téléchargements et à la redistribution.
 
+La version expérimentale V3 ajoute à l'entraînement des récits d'événements vécus en anglais de crowd-enVENT (CC BY 4.0). Le corpus est constitué de témoignages suscités par des consignes d'émotion. Le filtre réserve les textes évalués par des lecteurs ainsi que les autres textes des mêmes auteurs. La préparation utilise les fichiers locaux V2 et vérifie leurs empreintes.
+
+```powershell
+python -m data.build_crowd_envent_v3
+python -m data.build_crowd_envent_v3 --verify
+python -m ai.train_v2 --kind transformer --release v3
+```
+
+Le dernier appel produit un modèle candidat dans `models/transformer_v3/`. La provenance, la licence et les comptes d'exclusion figurent dans `data/release/v3/`.
+
+### Corpus V4
+
+La V4 ajoute des commentaires arabes annotés manuellement d'ArPanEmo (version 2 de la source, CC BY 4.0).
+Les textes proviennent du lot d'entraînement officiel et couvrent les six émotions du projet.
+Les jeux de validation et de test de la V3 gardent les mêmes fichiers.
+
+```bash
+python -m data.build_arpanemo_v4
+python -m data.build_arpanemo_v4 --verify
+python -m ai.train_v2 --kind transformer --release v4
+```
+
+La provenance et les nombres d'exemples par émotion figurent dans `data/release/v4/`.
+
+### Corpus V5
+
+La V5 ajoute 728 transcriptions manuelles en darija de MDER-MA. Les étiquettes de joie,
+tristesse et colère proviennent des extraits audio. Le jeu de validation et le test V4
+gardent les mêmes fichiers.
+
+```bash
+python -m data.build_mder_ma_v5
+python -m data.build_mder_ma_v5 --verify
+python -m ai.train_v2 --kind transformer --release v5 --epochs 4
+```
+
+La préparation utilise l’export vérifié `output/data/mder-ma-darija.zip`.
+
+### Étude clinique exploratoire chez l’adulte
+
+`python -m ai.study_clinical_depression` compare deux régressions logistiques à partir
+de questionnaires QIDS et DASS dans le Transdiagnostic Connectome Project.
+Le diagnostic principal documenté sert de référence. Chaque site est évalué avec
+un modèle ajusté sur l’autre site.
+
+Le script vérifie les fichiers sources par SHA-256 et écrit uniquement des résultats
+agrégés dans `output/clinical/tcp_depression.json`. Cette étude est indépendante
+de l’IA du journal et ne fournit aucun résultat clinique aux utilisateurs.
+
+L’expérience sur les entretiens en mandarin utilise MODMA pour entraîner un
+modèle de recherche et réserve COAD à l’évaluation externe. Le script
+`ai.prepare_clinical_mandarin` vérifie le manifeste des segments et transcrit
+les entretiens localement. Ensuite, `python -m ai.study_clinical_mandarin train`
+fige le seuil et sauvegarde le modèle. La commande
+`python -m ai.study_clinical_mandarin test --help` indique les fichiers
+requis pour l’évaluation indépendante. Les corpus d’origine nécessitent un
+accès autorisé. Les enregistrements, transcriptions et poids restent locaux.
+
 Les scores d'émotion ne sont pas des probabilités cliniques calibrées. Certaines classes sont masquées lorsque leur validation linguistique est insuffisante. Le contexte transformer est limité aux 128 premiers tokens ; la troncature est signalée. La darija reste expérimentale. Les thèmes reposent sur des règles lexicales et peuvent manquer des nuances. La fréquence des entrées décrit l'usage, pas un état de santé.
 
 ## Confidentialité et exploitation

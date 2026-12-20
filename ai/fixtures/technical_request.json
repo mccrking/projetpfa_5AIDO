@@ -1,0 +1,10 @@
+{
+  "fixture_notice": "Fictional software test entries only. Not participants, not training data, not model-quality evaluation.",
+  "action": "review_period",
+  "consent": true,
+  "entries": [
+    {"id":"fixture-fr","language":"fr","date":"2026-11-03","text":"Mon examen approche. Je voudrais mieux dormir et revoir ma famille.","self_rating":2},
+    {"id":"fixture-en","language":"en","date":"2026-11-10","text":"I enjoyed music with my friends. I need more sleep after work.","self_rating":4},
+    {"id":"fixture-ar","language":"ar","date":"2026-11-17","text":"أستعد للامتحان في الجامعة. أحتاج إلى النوم وأريد زيارة العائلة.","self_rating":3}
+  ]
+}
