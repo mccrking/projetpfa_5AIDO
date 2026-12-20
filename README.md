@@ -118,6 +118,18 @@ Lier ce répertoire au projet Vercel de l’équipe. Configurer `PFA_DATABASE_UR
 
 ## Historique Git de la remise
 
+Le dépôt a été initialisé le 19 novembre 2026 au commit [`f60364a`](https://github.com/mccrking/projetpfa_5AIDO/commit/f60364a). Un commit enregistre une modification dans Git. Un push publie les commits sur la branche distante. L’équipe travaillait sur un PC partagé, avec une branche par périmètre.
+
+| Branche | Premier envoi repéré le 19 nov. | Envois du 3 au 7 déc. | Envoi final du 20 déc. |
+| --- | --- | --- | --- |
+| `mehdi/ia` | [`32fcd8b`](https://github.com/mccrking/projetpfa_5AIDO/commit/32fcd8b) · socle IA et évaluations | `537433e` puis `1fa6737` · V3–V5 et MODMA | `805b623` · dépendances IA allégées |
+| `ayman/backend` | [`1608707`](https://github.com/mccrking/projetpfa_5AIDO/commit/1608707) · API authentifiée et synchronisation | `4b8561a` puis `bca0013` · partage et test de conflit | `23ec5e7` · déploiement Vercel et Neon |
+| `ismail/mobile` | [`673e356`](https://github.com/mccrking/projetpfa_5AIDO/commit/673e356) · journal Flutter hors ligne | `d983e67` puis `d5a0d1f` · bien-être et refonte | `724aaad` · personnalisation Android |
+
+Les envois ci-dessus sont des jalons relevés dans le journal local des mises à jour de `origin`. Exemple pour le backend, `git push origin ayman/backend` publie la branche locale sur GitHub. Plusieurs commits portent la même identité Git sur le poste partagé. L’historique distingue les branches et les modifications, et le nom enregistré dans un commit ne permet pas d’établir qui s’est authentifié lors du push.
+
+Le 7 décembre, le mobile a servi de point de départ à l’assemblage de validation. [`fbc895b`](https://github.com/mccrking/projetpfa_5AIDO/commit/fbc895b) ajoute l’API, [`a521fc8`](https://github.com/mccrking/projetpfa_5AIDO/commit/a521fc8) ajoute l’IA, puis [`5b80544`](https://github.com/mccrking/projetpfa_5AIDO/commit/5b80544) ajoute la version distante de `main`. Le 20 décembre, la version commune sur GitHub a reçu ce socle puis les trois derniers envois.
+
 La branche `main` contient la version commune de Ressenti. Chaque membre a travaillé sur sa branche. La figure suit les étapes de la remise de haut en bas. Une **fusion** ajoute les changements d'une branche à la version commune. Les sept caractères à côté de chaque étape permettent de retrouver la version dans GitHub.
 
 ```mermaid
