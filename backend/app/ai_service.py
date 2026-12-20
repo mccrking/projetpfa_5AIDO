@@ -11,9 +11,12 @@ class AIService:
         self.lock = threading.Lock()
         if settings.enable_ai:
             self.state = "starting"
-            threading.Thread(
-                target=self._initialize, daemon=True, name="pfa-ai-initializer"
-            ).start()
+            if settings.ai_runtime == "lightweight":
+                self._initialize()
+            else:
+                threading.Thread(
+                    target=self._initialize, daemon=True, name="pfa-ai-initializer"
+                ).start()
 
     def _initialize(self):
         try:
@@ -23,13 +26,17 @@ class AIService:
                     raise ValueError("Configured AI module directory missing")
                 sys.path.insert(0, str(root))
             from ai.inference import make_analyzer
-            from ai.assistant import ConsultationAssistant, HybridRouter, SemanticRouter
+            from ai.assistant import ConsultationAssistant, HybridRouter, RuleRouter, SemanticRouter
             from ai.journal_tools import JournalTools
 
-            self.tools = JournalTools(make_analyzer(device=self.settings.ai_device))
-            self.assistant = ConsultationAssistant(
-                HybridRouter(SemanticRouter(device=self.settings.ai_device))
-            )
+            if self.settings.ai_runtime == "lightweight":
+                self.tools = JournalTools(make_analyzer(kind="baseline_v2"))
+                self.assistant = ConsultationAssistant(RuleRouter())
+            else:
+                self.tools = JournalTools(make_analyzer(device=self.settings.ai_device))
+                self.assistant = ConsultationAssistant(
+                    HybridRouter(SemanticRouter(device=self.settings.ai_device))
+                )
             # Warm model weights before accepting private requests. These strings
             # are software warm-up fixtures, never added to training or reports.
             for language in ["fr", "en", "ar"]:

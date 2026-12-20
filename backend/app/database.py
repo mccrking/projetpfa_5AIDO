@@ -82,9 +82,9 @@ def make_database(url):
     options = (
         {"connect_args": {"check_same_thread": False}}
         if url.startswith("sqlite")
-        else {}
+        else {"pool_pre_ping": True}
     )
-    engine = create_engine(url, echo=False, **options)
+    engine = create_engine(url, echo=False, hide_parameters=True, **options)
     if engine.dialect.name == "sqlite":
 
         @event.listens_for(engine, "connect")
