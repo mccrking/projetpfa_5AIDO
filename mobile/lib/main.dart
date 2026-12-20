@@ -456,6 +456,29 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
     );
   }
 
+  Future<void> resetPersonalization() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(t('personalReset')),
+        content: Text(t('personalResetInfo')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(t('cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(t('confirm')),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && mounted) {
+      await work(() => c.setPersonalization(true));
+    }
+  }
+
   Widget settings() => ListView(
     padding: const EdgeInsets.all(20),
     children: [
@@ -555,6 +578,21 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
                   : (value) =>
                         work(() => c.consent(analysis: value, sync: c.backup)),
             ),
+            SwitchListTile(
+              key: const ValueKey('personalization-switch'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(t('personalTitle')),
+              subtitle: Text(t('personalInfo')),
+              value: c.personalization,
+              onChanged: busy
+                  ? null
+                  : (value) => work(() => c.setPersonalization(value)),
+            ),
+            if (c.personalization)
+              TextButton(
+                onPressed: busy ? null : resetPersonalization,
+                child: Text(t('personalReset')),
+              ),
             const Divider(),
             Text(t('privacySimple')),
             const SizedBox(height: 16),

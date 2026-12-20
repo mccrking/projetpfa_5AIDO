@@ -1,4 +1,35 @@
 const uxWords = <String, List<String>>{
+  'personalTitle': [
+    'Personnaliser les suggestions',
+    'Personalize suggestions',
+    'تخصيص الاقتراحات',
+  ],
+  'personalInfo': [
+    'Tes nouveaux retours servent à adapter les suggestions sur cet appareil. Désactiver efface cet apprentissage.',
+    'New feedback adapts suggestions on this device. Turning this off clears what the app learned.',
+    'تساعد ملاحظاتك الجديدة في تخصيص الاقتراحات على هذا الجهاز. يؤدي إيقاف الميزة إلى مسح ما تعلّمه التطبيق.',
+  ],
+  'personalReset': [
+    'Réinitialiser la personnalisation',
+    'Reset personalization',
+    'إعادة ضبط التخصيص',
+  ],
+  'personalResetInfo': [
+    'Les suggestions repartiront de zéro. Tes notes et tes retours resteront dans ton journal.',
+    'Suggestions will start fresh. Your entries and feedback will stay in your journal.',
+    'ستبدأ الاقتراحات من جديد. ستبقى مذكراتك وملاحظاتك محفوظة في يومياتك.',
+  ],
+  'personalSuggestion': [
+    'D’après {count} notes similaires où tu as donné le même retour, est-ce que « {feeling} » te correspond ici ?',
+    'You gave the same feedback on {count} similar entries. Does “{feeling}” fit here?',
+    'قدّمت الملاحظة نفسها على {count} مذكرات مشابهة. هل تشعر بـ «{feeling}» هنا؟',
+  ],
+  'personalConfirm': [
+    'Oui, ça me correspond',
+    'Yes, that fits',
+    'نعم، هذا يناسبني',
+  ],
+  'fatigue': ['Fatigue', 'Tiredness', 'تعب'],
   'pauseShortcut': ["Faire une pause", "Take a pause", "خذ استراحة"],
   'weekSnapshot': [
     "Ton humeur sur 7 jours",

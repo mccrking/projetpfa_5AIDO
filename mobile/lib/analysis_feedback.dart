@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'design.dart';
+import 'personalized_emotions.dart';
 import 'words.dart';
 
 class AnalysisFeedback extends StatelessWidget {
@@ -139,14 +140,7 @@ class _FeedbackDialogState extends State<_FeedbackDialog> {
             spacing: 7,
             runSpacing: 4,
             children: [
-              for (final emotion in [
-                'joy',
-                'sadness',
-                'anger',
-                'fear',
-                'surprise',
-                'disgust',
-              ])
+              for (final emotion in feedbackFeelings)
                 FilterChip(
                   key: ValueKey('feedback-$emotion'),
                   label: Text(t(emotion)),
